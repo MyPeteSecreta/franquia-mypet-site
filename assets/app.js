@@ -1,0 +1,125 @@
+// MyPetShop: cabeçalho, rodapé, pedido (localStorage) e páginas dinâmicas. Sem dependências.
+(function () {
+  const WHATS = "552139553713";
+  const MINIMO = 250, FRETE_GRATIS = 450;
+  const KEY = "mypetshop_pedido";
+  const brl = (n) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const byId = Object.fromEntries((window.PRODUTOS || []).map((p) => [p.id, p]));
+
+  // ---------- pedido ----------
+  const ler = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+  const salvar = (c) => { localStorage.setItem(KEY, JSON.stringify(c)); atualizarContador(); };
+  const totais = (c) => {
+    let compra = 0, sugerido = 0, itens = 0;
+    for (const [id, q] of Object.entries(c)) { const p = byId[id]; if (!p || q <= 0) continue; compra += p.compra * q; sugerido += p.sugerido * q; itens += q; }
+    return { compra, sugerido, itens };
+  };
+  const somaKit = (k) => { const c = {}; k.itens.forEach(([id, q]) => { c[id] = (c[id] || 0) + q; }); return totais(c); };
+
+  // ---------- layout ----------
+  const pagina = document.body.dataset.pagina;
+  const links = [["index.html", "Início", "inicio"], ["kits.html", "Kits", "kits"], ["monte-seu-pedido.html", "Monte seu pedido", "pedido"], ["vender-pelo-ifood.html", "Vender pelo iFood", "ifood"], ["outras-formas.html", "Outras formas de vender", "outras"], ["perguntas.html", "Perguntas", "perguntas"]];
+  const header = document.createElement("header");
+  header.className = "topo";
+  header.innerHTML = `
+    <div class="faixa">Pedido mínimo ${brl(MINIMO)} · frete grátis a partir de ${brl(FRETE_GRATIS)}</div>
+    <div class="topo-in">
+      <a class="logo" href="index.html">My<span>Pet</span>Shop</a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu">${links.map(([h, t, k]) => `<a href="${h}"${k === pagina ? ' aria-current="page"' : ""}>${t}</a>`).join("")}
+        <a class="pedido-link" href="monte-seu-pedido.html">Meu pedido <b id="contador">0</b></a></nav>
+    </div>`;
+  document.body.prepend(header);
+  header.querySelector(".menu-btn").addEventListener("click", (e) => { const n = header.querySelector("nav"); const o = n.classList.toggle("aberto"); e.target.setAttribute("aria-expanded", o); });
+
+  const footer = document.createElement("footer");
+  footer.className = "rodape";
+  footer.innerHTML = `
+    <p><strong>MyPetShop</strong>: produtos My Pet &amp; Me e Bio Florais para revenda.</p>
+    <p>Atendimento pelo WhatsApp: <a href="https://wa.me/${WHATS}" target="_blank" rel="noopener">(21) 3955-3713</a></p>
+    <p class="aviso">As condições do iFood e de outras plataformas são definidas por elas, podem variar por região e mudar sem aviso. Confira sempre direto com a plataforma antes de começar. Não garantimos vendas nem ganhos. Os produtos são para o cuidado e o bem-estar do dia a dia do pet e não substituem o veterinário.</p>
+    <p class="aviso">Pharma e Natural · CNPJ 27.707.550/0001-00</p>`;
+  document.body.append(footer);
+
+  function atualizarContador() { const el = document.getElementById("contador"); if (el) el.textContent = totais(ler()).itens; }
+  atualizarContador();
+
+  // ---------- kits ----------
+  const listaKits = document.getElementById("lista-kits");
+  if (listaKits && window.KITS) {
+    listaKits.innerHTML = window.KITS.map((k) => {
+      const t = somaKit(k);
+      const grupos = k.itens.map(([id, q]) => `<li><b>${q}×</b> ${byId[id].nome}</li>`).join("");
+      return `<article class="kit" id="${k.slug}">
+        <p class="tag">${k.tag}</p><h2>${k.nome}</h2><p>${k.para}</p>
+        <div class="precos"><div><small>Você paga</small><strong>${brl(t.compra)}</strong></div><div><small>Pelo preço sugerido</small><strong>${brl(t.sugerido)}</strong></div><div><small>Itens</small><strong>${t.itens}</strong></div></div>
+        ${t.compra >= FRETE_GRATIS ? '<p class="ok">Frete grátis</p>' : t.compra >= MINIMO ? "" : '<p class="alerta">Abaixo do pedido mínimo: complete em Monte seu pedido.</p>'}
+        ${k.aviso ? `<p class="alerta">${k.aviso}</p>` : ""}
+        <details><summary>Ver o que vem no kit</summary><ul>${grupos}</ul></details>
+        <button class="btn" data-kit="${k.slug}">Colocar este kit no meu pedido</button>
+      </article>`;
+    }).join("");
+    listaKits.addEventListener("click", (e) => {
+      const slug = e.target.dataset.kit; if (!slug) return;
+      const k = window.KITS.find((x) => x.slug === slug); const c = ler();
+      k.itens.forEach(([id, q]) => { c[id] = (c[id] || 0) + q; }); salvar(c);
+      location.href = "monte-seu-pedido.html#resumo";
+    });
+  }
+  const destaqueKits = document.getElementById("destaque-kits");
+  if (destaqueKits && window.KITS) {
+    destaqueKits.innerHTML = window.KITS.slice(0, 3).map((k) => { const t = somaKit(k); return `<a class="card" href="kits.html#${k.slug}"><p class="tag">${k.tag}</p><h3>${k.nome}</h3><p>${t.itens} itens</p><p class="preco">${brl(t.compra)}</p></a>`; }).join("");
+  }
+
+  // ---------- monte seu pedido ----------
+  const catalogo = document.getElementById("catalogo");
+  if (catalogo) {
+    const filtroMarca = document.getElementById("filtro-marca"), busca = document.getElementById("busca");
+    const linhas = [...new Set(window.PRODUTOS.map((p) => p.marca + " · " + p.linha))];
+    const desenhar = () => {
+      const c = ler(), m = filtroMarca.value, b = busca.value.trim().toLowerCase();
+      catalogo.innerHTML = linhas.filter((l) => !m || l.startsWith(m)).map((l) => {
+        const ps = window.PRODUTOS.filter((p) => p.marca + " · " + p.linha === l && (!b || p.nome.toLowerCase().includes(b)));
+        if (!ps.length) return "";
+        return `<h2 class="linha">${l}</h2><div class="grade">${ps.map((p) => `
+          <div class="prod"><img src="${p.img}" alt="${p.nome}" loading="lazy" onerror="this.style.visibility='hidden'">
+            <p class="nome">${p.nome}</p>
+            <p class="pc">Você paga <b>${brl(p.compra)}</b></p><p class="ps">Preço sugerido ${brl(p.sugerido)}</p>
+            <div class="qtd"><button data-id="${p.id}" data-d="-1" aria-label="Tirar um">−</button><span>${c[p.id] || 0}</span><button data-id="${p.id}" data-d="1" aria-label="Pôr um">+</button></div>
+          </div>`).join("")}</div>`;
+      }).join("");
+    };
+    catalogo.addEventListener("click", (e) => {
+      const id = e.target.dataset.id; if (!id) return;
+      const c = ler(); c[id] = Math.max(0, (c[id] || 0) + Number(e.target.dataset.d)); if (!c[id]) delete c[id];
+      salvar(c); desenhar(); resumo();
+    });
+    filtroMarca.addEventListener("change", desenhar); busca.addEventListener("input", desenhar);
+
+    const res = document.getElementById("resumo");
+    function resumo() {
+      const c = ler(), t = totais(c);
+      const falta = MINIMO - t.compra, faltaFrete = FRETE_GRATIS - t.compra;
+      const pct = Math.min(100, (t.compra / FRETE_GRATIS) * 100);
+      const lista = Object.entries(c).filter(([id]) => byId[id]).map(([id, q]) => `<li><b>${q}×</b> ${byId[id].nome} <span>${brl(byId[id].compra * q)}</span></li>`).join("");
+      res.innerHTML = `
+        <h2>Meu pedido</h2>
+        ${lista ? `<ul class="itens">${lista}</ul>` : "<p>Seu pedido está vazio. Escolha um kit ou os produtos abaixo.</p>"}
+        <div class="precos"><div><small>Você paga</small><strong>${brl(t.compra)}</strong></div><div><small>Pelo preço sugerido</small><strong>${brl(t.sugerido)}</strong></div><div><small>Itens</small><strong>${t.itens}</strong></div></div>
+        <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="${FRETE_GRATIS}" aria-valuenow="${t.compra.toFixed(2)}"><span style="width:${pct}%"></span></div>
+        <p>${falta > 0 ? `Faltam <b>${brl(falta)}</b> para o pedido mínimo.` : faltaFrete > 0 ? `Pedido mínimo atingido. Faltam <b>${brl(faltaFrete)}</b> para o frete grátis.` : "<b>Frete grátis!</b>"}</p>
+        <div class="acoes"><button class="btn" id="enviar" ${falta > 0 ? "disabled" : ""}>Enviar pedido pelo WhatsApp</button>
+        ${lista ? '<button class="btn sec" id="limpar">Limpar pedido</button>' : ""}</div>
+        <p class="nota">Versão de teste: o pedido vai pelo WhatsApp de atendimento. Pagamento e nota fiscal entram na versão final.</p>`;
+      const env = document.getElementById("enviar");
+      env && env.addEventListener("click", () => {
+        const linhasTxt = Object.entries(c).filter(([id]) => byId[id]).map(([id, q]) => `${q}x ${byId[id].nome}`).join("\n");
+        const txt = `Olá! Quero fazer este pedido MyPetShop:\n${linhasTxt}\nTotal: ${brl(t.compra)}`;
+        window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(txt)}`, "_blank", "noopener");
+      });
+      const lim = document.getElementById("limpar");
+      lim && lim.addEventListener("click", () => { salvar({}); desenhar(); resumo(); });
+    }
+    desenhar(); resumo();
+  }
+})();
