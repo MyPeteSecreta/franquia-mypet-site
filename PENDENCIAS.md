@@ -16,7 +16,7 @@ Site novo montado em 05/12/2026 pela janela Construção Site Franquia My Pet. *
 - **Texto:** não há "franquia" nem "sem burocracia" no texto público.
 
 ## O que NÃO foi conferido
-- **Preço de compra (tabela B2B):** a página /parceiros, sem o link do vendedor, não mostra preços (os preços ficam no banco). Usei os preços que o estudo de 04/12 leu no ar: Flormed Pet R$ 19,90; Bicho Cool R$ 14,90; Snack Flower, The Cat & Colty, Mágico Redutor e Disfarça Francês R$ 16,90; florais pet da Bio R$ 19,90; shampoo R$ 21,90; condicionador R$ 23,90; perfume 120 ml R$ 19,90; perfume 500 ml R$ 43,90; floral de ambiente R$ 19,90; desembaraçante R$ 18,90; finalizador R$ 20,90; higiene oral R$ 12,90. **Precisa reconferir no ar** com o link de vendedor (a janela Dados, Vendas e Margem tem) ou no banco (reserva neon).
+- **Preço de compra (tabela B2B), reconferido em 08/12:** a Bio calcula o preço de lojista no código: floral (em gotas, dose única, de ambiente, Snack Floral, Virtudes) = R$ 19,90 fixo; os demais = 55% do preço do site, terminando em ,90. Os 80 produtos do site batem com essa regra e com o preço, o estoque (todos em estoque) e a falta de promoção nos feeds no ar da My Pet e da Bio em 08/12. **Falta só:** confirmar no código da My Pet (ou com o link de vendedor) que a regra dela é a mesma; o código da My Pet estava em uso por outra janela e não foi aberto.
 - **Fotos:** hoje vêm dos sites da My Pet e da Bio. As da equipe da Amazon entram quando chegarem.
 - **Pagamento e nota fiscal:** não existem nesta versão. O pedido sai pelo WhatsApp.
 

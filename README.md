@@ -1,6 +1,6 @@
 # MyPetShop (site da revenda My Pet & Me + Bio Florais)
 Site estático, sem dependências. Teste local: `node serve.mjs` → http://localhost:4321.
-- Produtos: `assets/produtos.js` (gerado dos feeds no ar em 05/12/2026; preço de compra a reconferir).
+- Produtos: `assets/produtos.js` (gerado dos feeds no ar em 05/12/2026; preço e preço de compra reconferidos em 08/12).
 - Kits: `assets/kits.js` (sugestão de pedido, sem desconto).
 - Pedido, cabeçalho e rodapé: `assets/app.js`.
 - Pendências (Luis, advogado, contador): `PENDENCIAS.md` / `PENDENCIAS.html`.

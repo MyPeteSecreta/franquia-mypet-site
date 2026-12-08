@@ -1,5 +1,5 @@
 // Gerado em 05/12/2026 a partir dos feeds no ar (mypeteme.com.br e bioflorais.com.br).
-// sugerido = preço do site ao consumidor (conferido 05/12). compra = preço de lojista lido pelo estudo de 04/12 na página de parceiros: RECONFERIR no ar antes de publicar.
+// sugerido = preço do site ao consumidor (reconferido nos feeds no ar em 08/12). compra = preço de lojista: floral R$ 19,90 fixo; demais 55% do sugerido, terminando em ,90 (regra do código da Bio, reconferida em 08/12; falta confirmar no código da My Pet).
 window.PRODUTOS = [
  {
   "id": "mp-the-cat-colty-banho-a-seco",
