@@ -41,6 +41,45 @@
     <p class="aviso">Pharma e Natural · CNPJ 27.707.550/0001-00</p>`;
   document.body.append(footer);
 
+  // ---------- espaços de imagem e vídeo (item 27b, 09/12) ----------
+  // <figure class="vaga" data-arquivo="nome.webp" data-desc="o que vai aqui"> mostra um espaço marcado.
+  // Quando o arquivo existir em assets/midia/, o espaço vira a imagem (ou o vídeo, se terminar em .mp4).
+  const MIDIA = "assets/midia/";
+  function prepararVagas(raiz) {
+    raiz.querySelectorAll(".vaga[data-arquivo]:not([data-pronta])").forEach((v) => {
+      v.dataset.pronta = "1";
+      const arq = v.dataset.arquivo, desc = v.dataset.desc || "", video = /.mp4$/.test(arq);
+      const txt = document.createElement("figcaption");
+      txt.className = "vaga-txt";
+      txt.innerHTML = `Espaço ${video ? "do vídeo" : "da imagem"}<b>assets/midia/${arq}</b>${desc}`;
+      v.append(txt);
+      if (video) {
+        const vid = document.createElement("video");
+        const comSom = v.dataset.som === "sim";
+        vid.muted = !comSom; vid.playsInline = true; vid.preload = "metadata";
+        if (comSom) vid.controls = true; else { vid.loop = true; vid.autoplay = true; }
+        if (v.dataset.poster) vid.poster = MIDIA + v.dataset.poster;
+        vid.setAttribute("aria-label", v.dataset.alt || desc);
+        vid.addEventListener("loadeddata", () => { v.classList.add("cheia"); v.prepend(vid); }, { once: true });
+        vid.src = MIDIA + arq;
+      } else {
+        const img = new Image();
+        img.alt = v.dataset.alt || "";
+        img.onload = () => { v.classList.add("cheia"); v.prepend(img); };
+        img.src = MIDIA + arq;
+      }
+    });
+  }
+  // desenho de cada kit (roteiro da pasta 34): 1 mascote por kit, ligado ao nome
+  const KIT_DESENHO = {
+    stellina: "Filhotinho com tiara de estrela.",
+    luna: "Gatinha dormindo numa lua.",
+    aurora: "Cão se espreguiçando ao nascer do sol.",
+    nuvem: "Cão branco e fofo como uma nuvem.",
+    brisa: "Cão com as orelhas ao vento, ao lado de um galão genérico.",
+  };
+  const vagaKit = (k) => `<figure class="vaga" data-arquivo="kit-${k.slug}.webp" data-alt="Mascote do ${k.nome}" data-desc="${KIT_DESENHO[k.slug] || "Mascote do kit."}"></figure>`;
+
   function atualizarContador() { const el = document.getElementById("contador"); if (el) el.textContent = totais(ler()).itens; }
   atualizarContador();
 
@@ -51,6 +90,7 @@
       const t = somaKit(k);
       const grupos = k.itens.map(([id, q]) => `<li><b>${q}×</b> ${byId[id].nome}</li>`).join("");
       return `<article class="kit" id="${k.slug}">
+        ${vagaKit(k)}
         <p class="tag">${k.tag}</p><h2>${k.nome}</h2><p>${k.para}</p>
         <div class="precos"><div><small>Você paga</small><strong>${brl(t.compra)}</strong></div><div><small>Pelo preço sugerido</small><strong>${brl(t.sugerido)}</strong></div><div><small>Itens</small><strong>${t.itens}</strong></div></div>
         ${t.compra >= FRETE_GRATIS ? '<p class="ok">Frete grátis</p>' : t.compra >= MINIMO ? "" : '<p class="alerta">Abaixo do pedido mínimo: complete em Monte seu pedido.</p>'}
@@ -68,7 +108,7 @@
   }
   const destaqueKits = document.getElementById("destaque-kits");
   if (destaqueKits && window.KITS) {
-    destaqueKits.innerHTML = window.KITS.slice(0, 3).map((k) => { const t = somaKit(k); return `<a class="card" href="kits.html#${k.slug}"><p class="tag">${k.tag}</p><h3>${k.nome}</h3><p>${t.itens} itens</p><p class="preco">${brl(t.compra)}</p></a>`; }).join("");
+    destaqueKits.innerHTML = window.KITS.map((k) => { const t = somaKit(k); return `<a class="card" href="kits.html#${k.slug}">${vagaKit(k)}<p class="tag">${k.tag}</p><h3>${k.nome}</h3><p>${t.itens} itens</p><p class="preco">${brl(t.compra)}</p></a>`; }).join("");
   }
 
   // ---------- monte seu pedido ----------
@@ -122,4 +162,5 @@
     }
     desenhar(); resumo();
   }
+  prepararVagas(document);
 })();
