@@ -47,6 +47,51 @@ window.PRODUTOS = [
   "img": "https://www.mypeteme.com.br/products/the-cat-colty-perfume-extra-volume/01.webp"
  },
  {
+  "id": "mp-the-cat-colty-shampoo-pelos-claros",
+  "marca": "My Pet & Me",
+  "linha": "The Cat & Colty",
+  "nome": "Shampoo Pelos Claros · The Cat & Colty · 250 ml",
+  "compra": 16.9,
+  "sugerido": 29.9,
+  "img": "https://www.mypeteme.com.br/products/the-cat-colty-shampoo-pelos-claros/0%20Claro%20Capa%20(1).webp"
+ },
+ {
+  "id": "mp-the-cat-colty-shampoo-redutor-de-oleosidade",
+  "marca": "My Pet & Me",
+  "linha": "The Cat & Colty",
+  "nome": "Shampoo Redutor de Oleosidade · The Cat & Colty · 250 ml",
+  "compra": 16.9,
+  "sugerido": 29.9,
+  "img": "https://www.mypeteme.com.br/products/the-cat-colty-shampoo-redutor-de-oleosidade/0%20Redutor%20Capa%20(1).webp"
+ },
+ {
+  "id": "mp-the-cat-colty-shampoo-filhotes",
+  "marca": "My Pet & Me",
+  "linha": "The Cat & Colty",
+  "nome": "Shampoo Filhotes · The Cat & Colty · 250 ml",
+  "compra": 16.9,
+  "sugerido": 29.9,
+  "img": "https://www.mypeteme.com.br/products/the-cat-colty-shampoo-filhotes/0%20Filhotes%20CapaF.webp"
+ },
+ {
+  "id": "mp-the-cat-colty-shampoo-extra-volume",
+  "marca": "My Pet & Me",
+  "linha": "The Cat & Colty",
+  "nome": "Shampoo Extra Volume · The Cat & Colty · 250 ml",
+  "compra": 16.9,
+  "sugerido": 29.9,
+  "img": "https://www.mypeteme.com.br/products/the-cat-colty-shampoo-extra-volume/0%20Extra%20Volume%20Capa%20F.webp"
+ },
+ {
+  "id": "mp-the-cat-colty-perfume-redutor-de-oleosidade",
+  "marca": "My Pet & Me",
+  "linha": "The Cat & Colty",
+  "nome": "Perfume Redutor de Oleosidade · The Cat & Colty · 120 ml",
+  "compra": 16.9,
+  "sugerido": 29.9,
+  "img": "https://www.mypeteme.com.br/products/the-cat-colty-perfume-redutor-de-oleosidade/perfume%20redutor%201%2C5.webp"
+ },
+ {
   "id": "mp-the-cat-colty-condicionador-reparador-premium",
   "marca": "My Pet & Me",
   "linha": "The Cat & Colty",

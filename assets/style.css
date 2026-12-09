@@ -155,3 +155,7 @@ details ul{padding-left:18px;font-size:.92rem}
 .pulo img{width:2.4em;height:auto;display:inline-block;animation:pulinho 2.2s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes pulinho{0%,60%,100%{transform:translateY(0) scale(1)}70%{transform:translateY(-.18em) scale(1.04,.97)}80%{transform:translateY(0) scale(1)}88%{transform:translateY(-.08em)}}
 @media (prefers-reduced-motion:reduce){.pulo img{animation:none}}
+/* 09/12: espaço sem imagem fica escondido no site publicado; foto real do site da My Pet aparece inteira */
+.vaga.vaga-oculta:not(.cheia){display:none}
+.capitulo:has(.vaga-oculta:not(.cheia)),.topo-pagina:has(.vaga-oculta:not(.cheia)),.hero-grade:has(.vaga-oculta:not(.cheia)){grid-template-columns:1fr}
+.vaga.foto-real img{object-fit:contain;background:#fff}
