@@ -48,20 +48,8 @@
   // Quando o arquivo existir em assets/midia/, o espaço vira a imagem (ou o vídeo, se terminar em .mp4).
   const MIDIA = "assets/midia/";
   // 09/12 (Luis aprovou): no site publicado, espaço sem arquivo fica ESCONDIDO; o texto interno só aparece no teste local.
-  // Enquanto a arte dos mascotes não existe, alguns espaços usam fotos reais que já estão no site da My Pet.
+  // 09/12 noite (Luis): imagens oficiais do Pipoca e da Aliria em todos os espaços; nada de foto provisória.
   const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !/[?&]publico/.test(location.search); // ?publico = ver como o público
-  const MP = "https://www.mypeteme.com.br/";
-  const FOTO_REAL = {
-    "hero-historia.mp4": [MP + "mascotes/hero/vidro/poster/pets-glass-poster.webp", "Um cachorro e um gato juntos, olhando para a frente"],
-    "kit-stellina.webp": [MP + "Cards/DisfarcaFrances/DisfarcaFrances2.webp", "Cachorro com o Disfarça Francês, da My Pet & Me"],
-    "kit-luna.webp": [MP + "Cards/BanhoASeco/BanhoASeco.webp", "Gato com o Banho a Seco The Cat & Colty"],
-    "kit-aurora.webp": [MP + "Cards/DisfarcaFrances/DisfarcaFrances.webp", "Cachorro enrolado na toalha com o Disfarça Francês"],
-    "kit-nuvem.webp": [MP + "Cards/BichoCool/kitten.webp", "Body splash Bicho Cool Kitten, para gatos"],
-    "kit-brisa.webp": [MP + "Cards/BichoCool/lord.webp", "Body splash Bicho Cool Lord, para cães"],
-    "publico-banhista.webp": [MP + "Cards/BanhoASeco/Marketing.webp", "Tutora com gato usando o Banho a Seco"],
-    "publico-em-casa.webp": [MP + "Cards/DisfarcaFrances/Marketing2.webp", "Tutora em casa com o cachorro no colo"],
-    "pagina-pedido.webp": [MP + "mascotes/Flormed/MascoteFreteB2B.webp", "Mascotes da My Pet & Me: frete grátis a partir de R$ 450"],
-  };
   function prepararVagas(raiz) {
     raiz.querySelectorAll(".vaga[data-arquivo]:not([data-pronta])").forEach((v) => {
       v.dataset.pronta = "1";
@@ -72,12 +60,6 @@
         txt.innerHTML = `Espaço ${video ? "do vídeo" : "da imagem"}<b>assets/midia/${arq}</b>${desc}`;
         v.append(txt);
       } else v.classList.add("vaga-oculta");
-      const usarFotoReal = () => {
-        const f = FOTO_REAL[arq]; if (!f || v.classList.contains("cheia")) return;
-        const img = new Image(); img.alt = f[1];
-        img.onload = () => { v.classList.add("cheia", "foto-real"); v.prepend(img); };
-        img.src = f[0];
-      };
       if (video) {
         const vid = document.createElement("video");
         const comSom = v.dataset.som === "sim";
@@ -86,26 +68,25 @@
         if (v.dataset.poster) vid.poster = MIDIA + v.dataset.poster;
         vid.setAttribute("aria-label", v.dataset.alt || desc);
         vid.addEventListener("loadeddata", () => { v.classList.add("cheia"); v.prepend(vid); }, { once: true });
-        vid.addEventListener("error", usarFotoReal, { once: true });
         vid.src = MIDIA + arq;
       } else {
         const img = new Image();
         img.alt = v.dataset.alt || "";
         img.onload = () => { v.classList.add("cheia"); v.prepend(img); };
-        img.onerror = usarFotoReal;
         img.src = MIDIA + arq;
       }
     });
   }
   // desenho de cada kit (roteiro da pasta 34): 1 mascote por kit, ligado ao nome
+  // 09/12 noite: o que cada imagem oficial mostra (Pipoca e Aliria juntos em todas)
   const KIT_DESENHO = {
-    stellina: "Filhotinho com tiara de estrela.",
-    luna: "Gatinha dormindo numa lua.",
-    aurora: "Cão se espreguiçando ao nascer do sol.",
-    nuvem: "Cão branco e fofo como uma nuvem.",
-    brisa: "Cão com as orelhas ao vento, ao lado de um galão genérico.",
+    stellina: "O Pipoca de coroa de estrela e a Aliria num céu estrelado.",
+    luna: "A Aliria dormindo numa lua crescente e o Pipoca sentado ao lado.",
+    aurora: "O Pipoca e a Aliria se espreguiçando num jardim florido ao nascer do sol.",
+    nuvem: "O Pipoca e a Aliria sentados numa nuvem fofinha no céu azul.",
+    brisa: "O Pipoca e a Aliria sorrindo com as orelhas ao vento.",
   };
-  const vagaKit = (k) => `<figure class="vaga" data-arquivo="kit-${k.slug}.webp" data-alt="Mascote do ${k.nome}" data-desc="${KIT_DESENHO[k.slug] || "Mascote do kit."}"></figure>`;
+  const vagaKit = (k) => { const d = KIT_DESENHO[k.slug] || "O Pipoca e a Aliria."; return `<figure class="vaga" data-arquivo="kit-${k.slug}.webp" data-alt="${d.replace(/\.$/, "")}" data-desc="${d}"></figure>`; };
 
   // quadro de marketing lúdico na vaga do 5º kit (item 27d): a grade tem 3 por fileira e 5 kits
   const QUADRO = `<aside class="quadro-mkt">

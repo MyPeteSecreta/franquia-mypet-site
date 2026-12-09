@@ -158,4 +158,3 @@ details ul{padding-left:18px;font-size:.92rem}
 /* 09/12: espaço sem imagem fica escondido no site publicado; foto real do site da My Pet aparece inteira */
 .vaga.vaga-oculta:not(.cheia){display:none}
 .capitulo:has(.vaga-oculta:not(.cheia)),.topo-pagina:has(.vaga-oculta:not(.cheia)),.hero-grade:has(.vaga-oculta:not(.cheia)){grid-template-columns:1fr}
-.vaga.foto-real img{object-fit:contain;background:#fff}
