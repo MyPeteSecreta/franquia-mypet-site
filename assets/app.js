@@ -131,6 +131,10 @@
     const ps = window.PRODUTOS.filter((p) => p.linha === L.linha);
     const faixa = (k) => { const v = ps.map((p) => p[k]); const a = Math.min(...v), b = Math.max(...v); return a === b ? brl(a) : `${brl(a)} a ${brl(b)}`; };
     document.title = `Aprenda sobre ${L.linha} · MyPetShop`;
+    // endereço oficial de cada linha (publicação 09/12): um por linha, igual ao sitemap.xml
+    const urlLinha = `https://mypetshop.net.br/linha.html?l=${L.slug}`;
+    const meta = (tag, attr, val, prop) => { let el = document.head.querySelector(`${tag}[${attr}="${val}"]`); if (!el) { el = document.createElement(tag); el.setAttribute(attr, val); document.head.appendChild(el); } el.setAttribute(prop, urlLinha); };
+    meta("link", "rel", "canonical", "href"); meta("meta", "property", "og:url", "content");
     aprenda.innerHTML = `
       <p class="tag">${L.marca}</p>
       <h1>Aprenda sobre ${L.linha}</h1>

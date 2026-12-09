@@ -1,0 +1,6 @@
+# Arquivos internos que NÃO vão ao ar na Vercel (continuam no repositório)
+PENDENCIAS.md
+PENDENCIAS.html
+README.md
+serve.mjs
+assets/midia/LEIA-ME.md
