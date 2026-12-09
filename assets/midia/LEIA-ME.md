@@ -1,7 +1,7 @@
 # Imagens e vídeos do site (item 27b, 09/12/2026)
 Ponha aqui os arquivos com **exatamente** estes nomes. O site troca sozinho o espaço marcado pela imagem (não precisa mexer no código).
 Roteiro e prompts: `PROMPTS_B2B\MANUAL\34_VIDEOS_FRANQUIA_MYPET\ROTEIRO_SITE_LUDICO_ITEM27_09_12.md`. Nada foi gerado ainda: só com o "pode gerar" do Luis.
-Mascote ainda NÃO escolhido: não pôr o nome dele em texto do site.
+Mascotes (Luis, 09/12): o Pipoca (vira-lata caramelo, lenço roxo) e a gata Aliria (a Bella oficial; neste site o nome é Aliria).
 Tamanho: imagens .webp com até ~200 KB (1200 px no lado maior); vídeos .mp4 curtos e leves (até ~3 MB). Disco apertado: não guardar originais grandes aqui.
 
 | Arquivo | Onde aparece | O que mostra |
