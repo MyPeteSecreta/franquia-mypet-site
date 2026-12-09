@@ -104,3 +104,42 @@ details ul{padding-left:18px;font-size:.92rem}
 @keyframes balanca{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
 .balanca{display:inline-block;animation:balanca 1.6s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.balanca{animation:none}.btn{transition:none}}
+
+/* ---------- ajustes 27d (09/12/2026) ---------- */
+/* logo: proposta de símbolo no lugar das duas patinhas: uma lojinha com toldo listrado e um coração (o "mini pet shop") */
+.logo{display:inline-flex;align-items:center}
+.logo::before{content:"";width:40px;height:40px;margin-right:8px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='6' y='16' width='28' height='20' rx='4' fill='%23fff7ec' stroke='%237a3fa6' stroke-width='2.5'/%3E%3Cpath d='M4 10h32l-2 8H6z' fill='%23d9893b'/%3E%3Cpath d='M12 10l-1 8M20 10v8M28 10l1 8' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M4 18q4 4 8 0q4 4 8 0q4 4 8 0q4 4 8 0' fill='none' stroke='%23d9893b' stroke-width='2.5'/%3E%3Cpath d='M20 32s-7-4.2-7-8.2c0-2 1.6-3.4 3.4-3.4c1.6 0 2.8 1 3.6 2.2c.8-1.2 2-2.2 3.6-2.2c1.8 0 3.4 1.4 3.4 3.4c0 4-7 8.2-7 8.2z' fill='%23b0306f'/%3E%3C/svg%3E") center/contain no-repeat}
+/* animação do topo: no lugar da cabeça de cão balançando, a lojinha com coração que pulsa e brilhinhos que piscam */
+.pulo{display:inline-block;position:relative;width:1.25em;height:1.25em;vertical-align:-.18em;margin-left:.15em}
+.pulo svg{width:100%;height:100%;overflow:visible}
+.pulo .coracao{transform-origin:20px 26px;animation:pulsa 1.8s ease-in-out infinite}
+.pulo .brilho{transform-box:fill-box;transform-origin:center;animation:pisca 2.4s ease-in-out infinite}
+.pulo .b2{animation-delay:.8s}.pulo .b3{animation-delay:1.6s}
+@keyframes pulsa{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+@keyframes pisca{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.pulo .coracao,.pulo .brilho{animation:none}.pulo .brilho{opacity:1}}
+/* kits: 3 por fileira, todos do mesmo tamanho, botão sempre no pé do quadro */
+.cards,.kits{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr}
+@media (max-width:900px){.cards,.kits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.cards,.kits{grid-template-columns:1fr;grid-auto-rows:auto}}
+.kit,.card{display:flex;flex-direction:column}
+.kit>.btn{margin-top:auto}.kit details{margin-bottom:14px}
+.card .preco{margin-top:auto;margin-bottom:0}
+/* quadro de marketing na vaga do 5º kit */
+.quadro-mkt{background:var(--sol);border:3px dashed var(--roxo);border-radius:26px;padding:20px;display:flex;flex-direction:column;transform:rotate(-1deg)}
+.quadro-mkt .vaga{margin-bottom:10px;background:repeating-linear-gradient(45deg,#fff8dc,#fff8dc 12px,#ffe9a6 12px,#ffe9a6 24px);border-color:var(--roxo)}
+.quadro-mkt .fala{background:#fff;align-self:flex-start}
+.quadro-mkt h3{font-size:1.4rem;margin:.4em 0 .2em}
+.quadro-mkt ul{padding-left:20px;margin:0 0 14px}.quadro-mkt .btn{margin-top:auto;align-self:flex-start}
+@media (max-width:600px){.quadro-mkt{transform:none}}
+/* Monte seu pedido: link "Aprenda sobre" ao lado do nome da linha */
+.linha-topo{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:3px dotted var(--caramelo);margin-top:28px;margin-bottom:12px;scroll-margin-top:120px}
+.linha-topo .linha{border:0;margin:0;padding-bottom:4px}
+.aprenda-link{background:var(--roxo-cl);border-radius:999px;padding:6px 14px;font-weight:800;text-decoration:none;font-size:.92rem}
+/* páginas "Aprenda sobre" */
+.aprenda-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:16px 0}
+.aprenda-grade section{background:#fff;border:3px solid var(--borda);border-radius:26px;padding:18px}
+.aprenda-grade section:nth-child(1){border-color:var(--caramelo)}.aprenda-grade section:nth-child(2){border-color:var(--roxo)}.aprenda-grade section:nth-child(3){border-color:#3aa57a}.aprenda-grade section:nth-child(4){border-color:#3d8fd6}
+.aprenda-grade h2{font-size:1.3rem;margin:.1em 0 .3em}
+.outras-linhas{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#fff;border:2px dashed var(--caramelo);border-radius:999px;padding:8px 14px;font-weight:800;text-decoration:none}

@@ -80,13 +80,23 @@
   };
   const vagaKit = (k) => `<figure class="vaga" data-arquivo="kit-${k.slug}.webp" data-alt="Mascote do ${k.nome}" data-desc="${KIT_DESENHO[k.slug] || "Mascote do kit."}"></figure>`;
 
+  // quadro de marketing lúdico na vaga do 5º kit (item 27d): a grade tem 3 por fileira e 5 kits
+  const QUADRO = `<aside class="quadro-mkt">
+      <figure class="vaga v1x1" data-arquivo="quadro-marketing.webp" data-alt="Pipoca e Aliria segurando uma plaquinha" data-desc="Pipoca e Aliria segurando uma plaquinha escrito Vitrine bonita vende mais."></figure>
+      <p class="fala">Psiu! Dica da Pipoca e da Aliria</p>
+      <h3>Vitrine bonita vende mais</h3>
+      <ul><li>Tire foto do kit arrumadinho e poste no status do WhatsApp.</li><li>Deixe um produto aberto para o cliente sentir o cheiro.</li><li>Conte para cada cliente do banho que agora você vende.</li></ul>
+      <a class="btn" href="outras-formas.html">Mais ideias para vender</a>
+    </aside>`;
+  const comQuadro = (lista) => { const l = lista.slice(); l.splice(4, 0, QUADRO); return l; };
+
   function atualizarContador() { const el = document.getElementById("contador"); if (el) el.textContent = totais(ler()).itens; }
   atualizarContador();
 
   // ---------- kits ----------
   const listaKits = document.getElementById("lista-kits");
   if (listaKits && window.KITS) {
-    listaKits.innerHTML = window.KITS.map((k) => {
+    listaKits.innerHTML = comQuadro(window.KITS.map((k) => {
       const t = somaKit(k);
       const grupos = k.itens.map(([id, q]) => `<li><b>${q}×</b> ${byId[id].nome}</li>`).join("");
       return `<article class="kit" id="${k.slug}">
@@ -98,7 +108,7 @@
         <details><summary>Ver o que vem no kit</summary><ul>${grupos}</ul></details>
         <button class="btn" data-kit="${k.slug}">Colocar este kit no meu pedido</button>
       </article>`;
-    }).join("");
+    })).join("");
     listaKits.addEventListener("click", (e) => {
       const slug = e.target.dataset.kit; if (!slug) return;
       const k = window.KITS.find((x) => x.slug === slug); const c = ler();
@@ -108,20 +118,47 @@
   }
   const destaqueKits = document.getElementById("destaque-kits");
   if (destaqueKits && window.KITS) {
-    destaqueKits.innerHTML = window.KITS.map((k) => { const t = somaKit(k); return `<a class="card" href="kits.html#${k.slug}">${vagaKit(k)}<p class="tag">${k.tag}</p><h3>${k.nome}</h3><p>${t.itens} itens</p><p class="preco">${brl(t.compra)}</p></a>`; }).join("");
+    destaqueKits.innerHTML = comQuadro(window.KITS.map((k) => { const t = somaKit(k); return `<a class="card" href="kits.html#${k.slug}">${vagaKit(k)}<p class="tag">${k.tag}</p><h3>${k.nome}</h3><p>${t.itens} itens</p><p class="preco">${brl(t.compra)}</p></a>`; })).join("");
+  }
+
+  // ---------- aprenda sobre a linha (item 27d) ----------
+  const aprenda = document.getElementById("aprenda");
+  if (aprenda && window.LINHAS) {
+    const slug = new URLSearchParams(location.search).get("l");
+    const L = window.LINHAS.find((x) => x.slug === slug) || window.LINHAS[0];
+    const ps = window.PRODUTOS.filter((p) => p.linha === L.linha);
+    const faixa = (k) => { const v = ps.map((p) => p[k]); const a = Math.min(...v), b = Math.max(...v); return a === b ? brl(a) : `${brl(a)} a ${brl(b)}`; };
+    document.title = `Aprenda sobre ${L.linha} · MyPetShop`;
+    aprenda.innerHTML = `
+      <p class="tag">${L.marca}</p>
+      <h1>Aprenda sobre ${L.linha}</h1>
+      <div class="aprenda-grade">
+        <section><h2>O que é</h2><p>${L.oque}</p></section>
+        <section><h2>Para quem</h2><p>${L.quem}</p></section>
+        <section><h2>Como vender</h2><ul>${L.vender.map((v) => `<li>${v}</li>`).join("")}</ul></section>
+        <section><h2>Na linha</h2><p><b>${ps.length}</b> ${ps.length === 1 ? "produto" : "produtos"}. Você paga <b>${faixa("compra")}</b>; preço sugerido <b>${faixa("sugerido")}</b>.</p>
+          <a class="btn" href="monte-seu-pedido.html#${L.slug}">Ver os produtos e montar o pedido</a></section>
+      </div>
+      <p class="nota">Os produtos são para o cuidado e o bem-estar do dia a dia do pet e não substituem o veterinário.</p>`;
+    document.getElementById("outras-linhas").innerHTML = window.LINHAS.filter((x) => x !== L).map((x) => `<a class="chip" href="linha.html?l=${x.slug}">${x.linha}</a>`).join("");
   }
 
   // ---------- monte seu pedido ----------
   const catalogo = document.getElementById("catalogo");
   if (catalogo) {
     const filtroMarca = document.getElementById("filtro-marca"), busca = document.getElementById("busca");
-    const linhas = [...new Set(window.PRODUTOS.map((p) => p.marca + " · " + p.linha))];
+    // ordem pedida pelo Luis (27d): Flormed, Florais, Bicho Cool, Mágico e depois as demais (ordem de window.LINHAS)
+    const ORDEM = (window.LINHAS || []).map((x) => x.linha);
+    const pos = (l) => { const i = ORDEM.indexOf(l.split(" · ")[1]); return i < 0 ? 99 : i; };
+    const linhas = [...new Set(window.PRODUTOS.map((p) => p.marca + " · " + p.linha))].sort((a, b) => pos(a) - pos(b));
+    const infoLinha = (l) => (window.LINHAS || []).find((x) => x.linha === l.split(" · ")[1]);
     const desenhar = () => {
       const c = ler(), m = filtroMarca.value, b = busca.value.trim().toLowerCase();
       catalogo.innerHTML = linhas.filter((l) => !m || l.startsWith(m)).map((l) => {
         const ps = window.PRODUTOS.filter((p) => p.marca + " · " + p.linha === l && (!b || p.nome.toLowerCase().includes(b)));
         if (!ps.length) return "";
-        return `<h2 class="linha">${l}</h2><div class="grade">${ps.map((p) => `
+        const inf = infoLinha(l);
+        return `<div class="linha-topo"${inf ? ` id="${inf.slug}"` : ""}><h2 class="linha">${l}</h2>${inf ? `<a class="aprenda-link" href="linha.html?l=${inf.slug}">Aprenda sobre ${inf.linha} →</a>` : ""}</div><div class="grade">${ps.map((p) => `
           <div class="prod"><img src="${p.img}" alt="${p.nome}" loading="lazy" onerror="this.style.visibility='hidden'">
             <p class="nome">${p.nome}</p>
             <p class="pc">Você paga <b>${brl(p.compra)}</b></p><p class="ps">Preço sugerido ${brl(p.sugerido)}</p>
@@ -161,6 +198,7 @@
       lim && lim.addEventListener("click", () => { salvar({}); desenhar(); resumo(); });
     }
     desenhar(); resumo();
+    if (location.hash) { const alvo = document.getElementById(location.hash.slice(1)); alvo && alvo.scrollIntoView(); }
   }
   prepararVagas(document);
 })();
