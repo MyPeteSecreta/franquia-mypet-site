@@ -24,18 +24,20 @@
   header.innerHTML = `
     <div class="faixa">Pedido mínimo ${brl(MINIMO)} · frete grátis a partir de ${brl(FRETE_GRATIS)}</div>
     <div class="topo-in">
-      <a class="logo" href="index.html">My<span>Pet</span>Shop</a>
+      <a class="logo" href="index.html" aria-label="MyPetShop, início"><img src="assets/midia/logo-pipoca-aliria.webp" alt="" width="90" height="58"><span class="logo-nome">My<b>Pet</b>Shop</span></a>
       <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
       <nav id="menu">${links.map(([h, t, k]) => `<a href="${h}"${k === pagina ? ' aria-current="page"' : ""}>${t}</a>`).join("")}
         <a class="pedido-link" href="monte-seu-pedido.html">Meu pedido <b id="contador">0</b></a></nav>
     </div>`;
   document.body.prepend(header);
+  if (!document.querySelector("link[rel=icon]")) { const ic = document.createElement("link"); ic.rel = "icon"; ic.href = "assets/midia/logo-pipoca-aliria.webp"; document.head.append(ic); }
   header.querySelector(".menu-btn").addEventListener("click", (e) => { const n = header.querySelector("nav"); const o = n.classList.toggle("aberto"); e.target.setAttribute("aria-expanded", o); });
 
   const footer = document.createElement("footer");
   footer.className = "rodape";
   footer.innerHTML = `
-    <p><strong>MyPetShop</strong>: produtos My Pet &amp; Me e Bio Florais para revenda.</p>
+    <p class="logo-rodape"><img src="assets/midia/logo-pipoca-aliria.webp" alt="" width="72" height="46"><strong>MyPetShop</strong></p>
+    <p>Produtos My Pet &amp; Me e Bio Florais para revenda.</p>
     <p>Atendimento pelo WhatsApp: <a href="https://wa.me/${WHATS}" target="_blank" rel="noopener">(21) 3955-3713</a></p>
     <p class="aviso">As condições do iFood e de outras plataformas são definidas por elas, podem variar por região e mudar sem aviso. Confira sempre direto com a plataforma antes de começar. Não garantimos vendas nem ganhos. Os produtos são para o cuidado e o bem-estar do dia a dia do pet e não substituem o veterinário.</p>
     <p class="aviso">Pharma e Natural · CNPJ 27.707.550/0001-00</p>`;
@@ -82,7 +84,7 @@
 
   // quadro de marketing lúdico na vaga do 5º kit (item 27d): a grade tem 3 por fileira e 5 kits
   const QUADRO = `<aside class="quadro-mkt">
-      <figure class="vaga v1x1" data-arquivo="quadro-marketing.webp" data-alt="Pipoca e Aliria segurando uma plaquinha" data-desc="Pipoca e Aliria segurando uma plaquinha escrito Vitrine bonita vende mais."></figure>
+      <figure class="vaga" data-arquivo="quadro-marketing.webp" data-alt="Pipoca e Aliria batendo a pata" data-desc="Pipoca e Aliria batendo a pata (logo aprovado)."></figure>
       <p class="fala">Psiu! Dica da Pipoca e da Aliria</p>
       <h3>Vitrine bonita vende mais</h3>
       <ul><li>Tire foto do kit arrumadinho e poste no status do WhatsApp.</li><li>Deixe um produto aberto para o cliente sentir o cheiro.</li><li>Conte para cada cliente do banho que agora você vende.</li></ul>

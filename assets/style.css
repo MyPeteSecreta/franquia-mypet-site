@@ -143,3 +143,15 @@ details ul{padding-left:18px;font-size:.92rem}
 .aprenda-grade h2{font-size:1.3rem;margin:.1em 0 .3em}
 .outras-linhas{display:flex;gap:8px;flex-wrap:wrap}
 .chip{background:#fff;border:2px dashed var(--caramelo);border-radius:999px;padding:8px 14px;font-weight:800;text-decoration:none}
+
+/* ---------- logo aprovado: Pipoca e Aliria batendo a pata, nome embaixo (Luis, 09/12/2026) ---------- */
+.logo{display:inline-flex;flex-direction:column;align-items:center;line-height:1}
+.logo::before{content:none;display:none}
+.logo img{width:90px;height:auto;display:block}
+.logo .logo-nome{font-size:1.25rem;margin-top:-2px;color:var(--ink)}.logo b{color:var(--caramelo)}
+.logo-rodape{display:flex;align-items:center;gap:10px}.logo-rodape img{width:72px;height:auto;background:#fff;border-radius:14px;padding:3px}
+/* animação do título: a dupla dá pulinhos leves */
+.pulo{width:auto;height:auto;vertical-align:-.25em}
+.pulo img{width:2.4em;height:auto;display:inline-block;animation:pulinho 2.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes pulinho{0%,60%,100%{transform:translateY(0) scale(1)}70%{transform:translateY(-.18em) scale(1.04,.97)}80%{transform:translateY(0) scale(1)}88%{transform:translateY(-.08em)}}
+@media (prefers-reduced-motion:reduce){.pulo img{animation:none}}
