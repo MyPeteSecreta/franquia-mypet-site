@@ -1,6 +1,8 @@
 // MyPetShop: cabeçalho, rodapé, pedido (localStorage) e páginas dinâmicas. Sem dependências.
 (function () {
   const WHATS = "552139553713";
+  // 10/12 (Luis: "não existe venda na mão, tudo pelo site"): o pagamento é no site da My Pet (mesmo Mercado Pago e Melhor Envio).
+  const FINALIZAR = "https://www.mypeteme.com.br/mypetshop/finalizar";
   const MINIMO = 250, FRETE_GRATIS = 450;
   const KEY = "mypetshop_pedido";
   const brl = (n) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -37,7 +39,7 @@
   baixo.className = "menu-baixo"; baixo.setAttribute("aria-label", "Menu");
   baixo.innerHTML = links.map(([h, t, k]) => `<a href="${h}"${k === pagina ? ' aria-current="page"' : ""}><span class="ic" aria-hidden="true">${ICONE[k]}</span>${CURTO[k]}${k === "pedido" ? '<b class="contador">0</b>' : ""}</a>`).join("");
   document.body.append(baixo);
-  // formas de pagamento (item 6). A CONFIRMAR pelo Luis: "3x a partir de R$ 350" e se o checkout cobra isso.
+  // formas de pagamento (item 6): o pagamento no site da My Pet cobra exatamente isto (Pix 5% nos produtos; cartão 3x só a partir de R$ 350).
   const PAGTO = '<p class="pagamento"><span aria-hidden="true">💳</span> <b>5% de desconto no Pix</b> · cartão em até 3x a partir de R$ 350</p>';
   document.querySelectorAll("[data-pagamento]").forEach((el) => { el.innerHTML = PAGTO; });
 
@@ -255,25 +257,18 @@
         ${lista ? `<ul class="itens">${lista}</ul>` : "<p>Seu pedido está vazio. Escolha um kit ou os produtos abaixo.</p>"}
         <div class="precos"><div><small>Você paga</small><strong>${brl(t.compra)}</strong></div><div><small>Pelo preço sugerido</small><strong>${brl(t.sugerido)}</strong></div><div><small>Itens</small><strong>${t.itens}</strong></div></div>
         <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="${FRETE_GRATIS}" aria-valuenow="${t.compra.toFixed(2)}"><span style="width:${pct}%"></span></div>
-        <p>${falta > 0 ? `Faltam <b>${brl(falta)}</b> para o pedido mínimo.` : faltaFrete > 0 ? `Pedido mínimo atingido. Faltam <b>${brl(faltaFrete)}</b> para o frete grátis.` : "<b>Frete grátis!</b>"}</p>
+        <p>${falta > 0 ? `Faltam <b>${brl(falta)}</b> para o pedido mínimo.` : faltaFrete > 0 ? `Pedido mínimo atingido. Faltam <b>${brl(faltaFrete)}</b> para o frete grátis. Até lá, <b>50% de desconto no frete econômico</b>.` : "<b>Frete grátis!</b>"}</p>
         <p class="pagamento"><span aria-hidden="true">💳</span> Pague no Pix e ganhe <b>5% de desconto</b>. No cartão, parcele em até 3x a partir de R$ 350.</p>
         <div class="acoes"><button class="btn" id="enviar" ${falta > 0 ? "disabled" : ""}>Finalizar compra</button>
         ${lista ? '<button class="btn sec" id="limpar">Limpar pedido</button>' : ""}</div>
-        <div id="checkout-aviso" class="aviso-caixa" hidden></div>`;
+        <p class="nota">Você paga no site da My Pet &amp; Me (Mercado Pago), com cadastro e frete pelo CEP. Dúvidas: <a href="https://wa.me/${WHATS}" target="_blank" rel="noopener">WhatsApp (21) 3955-3713</a>.</p>`;
       const env = document.getElementById("enviar");
-      // 10/12 (Luis, item 10): o botão é "Finalizar compra". O pagamento online (checkout) AINDA NÃO EXISTE:
-      // até existir, o botão explica e oferece concluir com a equipe (a mesma mensagem de antes, já com os itens).
+      // 10/12: "Finalizar compra" abre o pagamento no site da My Pet com o pedido (só ids e quantidades; o preço é conferido lá).
       env && env.addEventListener("click", () => {
-        const av = document.getElementById("checkout-aviso");
-        av.hidden = false;
-        av.innerHTML = `<p><b>Falta pouco!</b> O pagamento online pelo site está em preparação. Enquanto isso, a nossa equipe conclui a sua compra: confirma o frete e envia o Pix (com 5% de desconto) ou o link do cartão.</p><button class="btn" id="concluir">Concluir a compra com a equipe</button>`;
-        document.getElementById("concluir").addEventListener("click", concluir);
+        const itens = Object.entries(c).filter(([id, q]) => byId[id] && q > 0).map(([id, q]) => `${id}:${q}`).join(",");
+        if (!itens) return;
+        location.href = `${FINALIZAR}?c=${encodeURIComponent(itens)}`;
       });
-      function concluir() {
-        const linhasTxt = Object.entries(c).filter(([id]) => byId[id]).map(([id, q]) => `${q}x ${byId[id].nome}`).join("\n");
-        const txt = `Olá! Quero fazer este pedido MyPetShop:\n${linhasTxt}\nTotal: ${brl(t.compra)}`;
-        window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(txt)}`, "_blank", "noopener");
-      }
       const lim = document.getElementById("limpar");
       lim && lim.addEventListener("click", () => { salvar({}); desenhar(); resumo(); });
     }
