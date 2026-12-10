@@ -2,7 +2,7 @@
 // Flormed, Florais, Bicho Cool, Mágico e depois as demais. Sem promessa de saúde: o nome do produto e a situação do dia a dia.
 // 10/12 (Luis, itens 22-29): textos "O que é" da Marketing Franquia (pasta 37). Nos florais, oque tem 2 blocos:
 // [o que é terapia floral, o que tem na linha]. Disfarça Francês logo depois do Mágico (item 17: os dois lado a lado no pedido).
-// Item 24: saiu "os nomes chamam atenção"; a frase "use nossas postagens e vídeos" só entra quando o banco de postagens existir.
+// Item 24: saiu "os nomes chamam atenção". 10/12 Rodada 2: o banco existe (banco.html); o app.js põe "Use nossas fotos e postagens prontas" no topo do Como vender.
 (function () {
   const TERAPIA = "A terapia floral é um cuidado natural e complementar, usado no mundo todo para acompanhar as emoções, os sentimentos e as fases da vida do pet. Não tem contraindicações e pode ser usada junto com os outros cuidados do dia a dia. Não substitui o veterinário.";
   window.LINHAS = [

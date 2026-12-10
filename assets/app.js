@@ -20,7 +20,7 @@
 
   // ---------- layout ----------
   const pagina = document.body.dataset.pagina;
-  const links = [["index.html", "Início", "inicio"], ["kits.html", "Kits", "kits"], ["monte-seu-pedido.html", "Monte seu pedido", "pedido"], ["vender-pelo-ifood.html", "Vender pelo iFood", "ifood"], ["outras-formas.html", "Outras formas de vender", "outras"], ["perguntas.html", "Perguntas", "perguntas"]];
+  const links = [["index.html", "Início", "inicio"], ["kits.html", "Kits", "kits"], ["monte-seu-pedido.html", "Monte seu pedido", "pedido"], ["vender-pelo-ifood.html", "Vender pelo iFood", "ifood"], ["outras-formas.html", "Outras formas", "outras"], ["perguntas.html", "Perguntas", "perguntas"], ["banco.html", "Postagens", "banco"]];
   const header = document.createElement("header");
   header.className = "topo";
   header.innerHTML = `
@@ -37,7 +37,7 @@
   const CURTO = { inicio: "Início", kits: "Kits", pedido: "Pedido", ifood: "iFood", outras: "Vender", perguntas: "Dúvidas" };
   const baixo = document.createElement("nav");
   baixo.className = "menu-baixo"; baixo.setAttribute("aria-label", "Menu");
-  baixo.innerHTML = links.map(([h, t, k]) => `<a href="${h}"${k === pagina ? ' aria-current="page"' : ""}><span class="ic" aria-hidden="true">${ICONE[k]}</span>${CURTO[k]}${k === "pedido" ? '<b class="contador">0</b>' : ""}</a>`).join("");
+  baixo.innerHTML = links.filter((l) => ICONE[l[2]]).map(([h, t, k]) => `<a href="${h}"${k === pagina ? ' aria-current="page"' : ""}><span class="ic" aria-hidden="true">${ICONE[k]}</span>${CURTO[k]}${k === "pedido" ? '<b class="contador">0</b>' : ""}</a>`).join("");
   document.body.append(baixo);
   // formas de pagamento (item 6): o pagamento no site da My Pet cobra exatamente isto (Pix 5% nos produtos; cartão 3x só a partir de R$ 350).
   const PAGTO = '<p class="pagamento"><span aria-hidden="true">💳</span> <b>5% de desconto no Pix</b> · cartão em até 3x a partir de R$ 350</p>';
@@ -47,7 +47,7 @@
   footer.className = "rodape";
   footer.innerHTML = `
     <p class="logo-rodape"><img src="assets/midia/logo-pipoca-aliria.webp" alt="" width="72" height="46"><strong>MyPetShop</strong></p>
-    <p>Produtos My Pet &amp; Me e Bio Florais para revenda.</p>
+    <p>Produtos My Pet &amp; Me e Bio Florais para revenda. <a href="banco.html">Imagens e postagens prontas</a></p>
     <p>Atendimento pelo WhatsApp: <a href="https://wa.me/${WHATS}" target="_blank" rel="noopener">(21) 3955-3713</a></p>
     <p class="aviso">As condições do iFood e de outras plataformas são definidas por elas, podem variar por região e mudar sem aviso. Confira sempre direto com a plataforma antes de começar. Não garantimos vendas nem ganhos. Os produtos são para o cuidado e o bem-estar do dia a dia do pet e não substituem o veterinário.</p>
     <p class="aviso">Pharma e Natural · CNPJ 27.707.550/0001-00</p>`;
@@ -104,7 +104,7 @@
       <p class="fala">Psiu! Dica da Pipoca e da Aliria</p>
       <h3>Vitrine bonita vende mais</h3>
       <ul><li>Tire foto do kit arrumadinho e poste no status do WhatsApp.</li><li>Deixe um produto aberto para o cliente sentir o cheiro.</li><li>Conte para cada cliente do banho que agora você vende.</li></ul>
-      <a class="btn" href="outras-formas.html">Mais ideias para vender</a>
+      <a class="btn" href="banco.html">Fotos e postagens prontas</a>
     </aside>`;
   const comQuadro = (lista) => { const l = lista.slice(); l.splice(4, 0, QUADRO); return l; };
 
@@ -160,7 +160,7 @@
       <div class="aprenda-grade">
         ${Array.isArray(L.oque) ? `<section><h2>O que é a terapia floral</h2><p>${L.oque[0]}</p></section><section><h2>O que tem na linha</h2><p>${L.oque[1]}</p></section>` : `<section><h2>O que é</h2><p>${L.oque}</p></section>`}
         <section><h2>Para quem</h2><p>${L.quem}</p></section>
-        <section><h2>Como vender</h2><ul>${L.vender.map((v) => `<li>${v}</li>`).join("")}</ul></section>
+        <section><h2>Como vender</h2><ul><li><b>Use nossas fotos e postagens prontas:</b> <a href="banco.html#banco-${L.slug}">baixe aqui as da linha ${L.titulo || L.linha}</a>.</li>${L.vender.map((v) => `<li>${v}</li>`).join("")}</ul></section>
         <section><h2>Na linha</h2><p><b>${ps.length}</b> ${ps.length === 1 ? "produto" : "produtos"}. Você paga <b>${faixa("compra")}</b>; preço sugerido <b>${faixa("sugerido")}</b>.</p>
           <a class="btn" href="monte-seu-pedido.html#${L.slug}">Ver os produtos e montar o pedido</a></section>
         <aside class="aprenda-mkt${Array.isArray(L.oque) ? "" : " largo"}"><img src="assets/midia/quadro-marketing.webp" alt="" width="160" height="120"><div><p class="fala">Dica da Pipoca e da Aliria</p><p>Clique em cada produto no pedido para ver a ficha com o modo de uso: é só repetir para o cliente.</p><a class="btn" href="kits.html">Ver os kits prontos</a></div></aside>
@@ -274,6 +274,48 @@
     }
     desenhar(); resumo();
     if (location.hash) { const alvo = document.getElementById(location.hash.slice(1)); alvo && alvo.scrollIntoView(); }
+  }
+
+  // ---------- banco de imagens e postagens (10/12, Rodada 2) ----------
+  const banco = document.getElementById("banco");
+  if (banco && window.BANCO && window.LINHAS) {
+    const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const nomeArq = (p, i) => `${p.id}${i ? "-post-" + i : ""}.${(p.img.split("?")[0].split(".").pop() || "jpg").toLowerCase()}`;
+    const botaoBaixar = (p, i) => `<button class="btn sec baixar" data-src="${p.img}" data-nome="${nomeArq(p, i)}">Baixar imagem</button>`;
+    document.getElementById("banco-indice").innerHTML = window.LINHAS.map((L) => `<a class="chip" href="#banco-${L.slug}">${L.titulo || L.linha}</a>`).join("");
+    banco.innerHTML = window.LINHAS.map((L) => {
+      const posts = window.BANCO[L.slug] || [];
+      const fotos = window.PRODUTOS.filter((p) => p.linha === L.linha);
+      return `<section class="banco-linha" id="banco-${L.slug}">
+        <h2 class="linha">${L.titulo || L.linha}</h2>
+        <h3>Postagens prontas (${posts.length})</h3>
+        <div class="banco-posts">${posts.map((x, i) => { const p = byId[x.p]; if (!p) return ""; return `<article class="banco-post">
+          <img src="${p.img}" alt="${esc(p.nome)}" loading="lazy" width="300" height="300">
+          <p class="fala">${esc(x.t)}</p>
+          <pre class="legenda">${esc(x.l)}</pre>
+          <div class="acoes">${botaoBaixar(p, i + 1)}<button class="btn copiar">Copiar legenda</button></div>
+        </article>`; }).join("")}</div>
+        <h3>Fotos dos produtos (${fotos.length})</h3>
+        <div class="banco-fotos">${fotos.map((p) => `<figure><img src="${p.img}" alt="${esc(p.nome)}" loading="lazy" width="160" height="160"><figcaption>${esc(p.nome)}</figcaption>${botaoBaixar(p, 0)}</figure>`).join("")}</div>
+        <p><a href="linha.html?l=${L.slug}">Aprenda sobre ${L.titulo || L.linha} →</a></p>
+      </section>`;
+    }).join("");
+    banco.addEventListener("click", async (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.classList.contains("copiar")) {
+        const t = b.closest(".banco-post").querySelector(".legenda").textContent;
+        try { await navigator.clipboard.writeText(t); } catch { const a = document.createElement("textarea"); a.value = t; document.body.append(a); a.select(); document.execCommand("copy"); a.remove(); }
+        b.textContent = "Legenda copiada ✓"; setTimeout(() => { b.textContent = "Copiar legenda"; }, 2000);
+      }
+      if (b.classList.contains("baixar")) {
+        // as fotos ficam nos sites da My Pet e da Bio (liberadas para outro site ler); se o download falhar, abre a foto em outra aba
+        try {
+          const r = await fetch(b.dataset.src); if (!r.ok) throw 0;
+          const url = URL.createObjectURL(await r.blob()), a = document.createElement("a");
+          a.href = url; a.download = b.dataset.nome; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
+        } catch { window.open(b.dataset.src, "_blank", "noopener"); }
+      }
+    });
   }
   prepararVagas(document);
 })();

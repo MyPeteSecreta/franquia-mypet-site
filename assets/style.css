@@ -218,3 +218,15 @@ dialog.ficha::backdrop{background:rgba(43,24,54,.55)}
 .aprenda-mkt .btn{margin-top:6px}
 @media (max-width:520px){.aprenda-mkt{flex-direction:column;text-align:center}}
 @media (min-width:1000px){.prod-mkt[style*="span 3"],.prod-mkt[style*="span 4"],.prod-mkt[style*="span 5"]{justify-content:center;font-size:1.05rem;gap:22px}.prod-mkt[style*="span 3"] img,.prod-mkt[style*="span 4"] img,.prod-mkt[style*="span 5"] img{width:170px}}
+/* banco de imagens e postagens (10/12) */
+.banco-linha{margin:2.2em 0;padding-top:.5em;border-top:3px dashed var(--caramelo)}
+.banco-posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.banco-post{background:#fff;border-radius:18px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:8px}
+.banco-post img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#fff7ec;border-radius:12px}
+.banco-post .legenda{white-space:pre-wrap;font:inherit;font-size:1rem;background:#faf6f0;border-radius:10px;padding:10px;margin:0;flex:1}
+.banco-post .acoes{display:flex;flex-wrap:wrap;gap:8px}
+.banco-fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.banco-fotos figure{margin:0;background:#fff;border-radius:14px;padding:10px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.banco-fotos img{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.banco-fotos figcaption{font-size:.9rem;flex:1}
+.banco-fotos .btn{font-size:.9rem;padding:8px 10px}
