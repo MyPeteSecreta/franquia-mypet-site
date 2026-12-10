@@ -1,5 +1,6 @@
 // Gerado em 05/12/2026 a partir dos feeds no ar (mypeteme.com.br e bioflorais.com.br).
 // sugerido = preço do site ao consumidor (reconferido nos feeds no ar em 08/12). compra = preço de lojista: floral R$ 19,90 fixo; demais 55% do sugerido, terminando em ,90 (regra do código da Bio, reconferida em 08/12; falta confirmar no código da My Pet).
+// 10/12 (Luis, itens 11-14): 6 fotos trocadas por fotos locais em assets/produtos (fundo claro, mesmo tamanho das outras).
 window.PRODUTOS = [
  {
   "id": "mp-the-cat-colty-banho-a-seco",
@@ -206,7 +207,7 @@ window.PRODUTOS = [
   "nome": "Floral Latido Excessivo · Flormed Pet · 31 ml",
   "compra": 19.9,
   "sugerido": 29.9,
-  "img": "https://www.mypeteme.com.br/feeds/flormed-pet-latido-excessivo.webp"
+  "img": "assets/produtos/flormed-latido-excessivo.webp"
  },
  {
   "id": "mp-flormed-pet-lambedura",
@@ -539,7 +540,7 @@ window.PRODUTOS = [
   "nome": "Floral Viagens · Linha Pet · 31 ml",
   "compra": 19.9,
   "sugerido": 35.9,
-  "img": "https://www.bioflorais.com.br/products/floral-pet/viagens/01-viagens.png"
+  "img": "assets/produtos/bio-floral-viagens.jpg"
  },
  {
   "id": "bio-cosmeticos-pet-shampoo-adestramento",
@@ -620,7 +621,7 @@ window.PRODUTOS = [
   "nome": "Shampoo Filhotes · Linha Cosméticos Pet · 500 ml",
   "compra": 21.9,
   "sugerido": 39.9,
-  "img": "https://www.bioflorais.com.br/products/cosmeticos-pet/shampoo/filhotes/filhotes.png"
+  "img": "assets/produtos/bio-shampoo-filhotes.jpg"
  },
  {
   "id": "bio-cosmeticos-pet-condicionador-filhotes",
@@ -629,7 +630,7 @@ window.PRODUTOS = [
   "nome": "Condicionador Filhotes · Linha Cosméticos Pet · 500 ml",
   "compra": 23.9,
   "sugerido": 42.9,
-  "img": "https://www.bioflorais.com.br/products/cosmeticos-pet/condicionador/filhotes/filhotes.png"
+  "img": "assets/produtos/bio-condicionador-filhotes.jpg"
  },
  {
   "id": "bio-cosmeticos-pet-shampoo-lambedura",
@@ -692,7 +693,7 @@ window.PRODUTOS = [
   "nome": "Perfume Spray Filhotes · Linha Cosméticos Pet · 120 ml",
   "compra": 19.9,
   "sugerido": 34.9,
-  "img": "https://www.bioflorais.com.br/products/cosmeticos-pet/perfume-spray/filhotes/01-filhotes.jpg"
+  "img": "assets/produtos/bio-perfume-filhotes-120.jpg"
  },
  {
   "id": "bio-cosmeticos-pet-perfume-spray-filhotes-500ml",
@@ -701,7 +702,7 @@ window.PRODUTOS = [
   "nome": "Perfume Spray Filhotes · Linha Cosméticos Pet · 500 ml",
   "compra": 43.9,
   "sugerido": 79.9,
-  "img": "https://www.bioflorais.com.br/products/cosmeticos-pet/perfume-spray/filhotes/01-filhotes.jpg"
+  "img": "assets/produtos/bio-perfume-filhotes-500.jpg"
  },
  {
   "id": "bio-cosmeticos-pet-floral-de-ambiente-adestramento",

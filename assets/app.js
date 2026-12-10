@@ -25,13 +25,21 @@
     <div class="faixa">Pedido mínimo ${brl(MINIMO)} · frete grátis a partir de ${brl(FRETE_GRATIS)}</div>
     <div class="topo-in">
       <a class="logo" href="index.html" aria-label="MyPetShop, início"><img src="assets/midia/logo-pipoca-aliria.webp" alt="" width="90" height="58"><span class="logo-nome">My<b>Pet</b>Shop</span></a>
-      <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
       <nav id="menu">${links.map(([h, t, k]) => `<a href="${h}"${k === pagina ? ' aria-current="page"' : ""}>${t}</a>`).join("")}
         <a class="pedido-link" href="monte-seu-pedido.html">Meu pedido <b id="contador">0</b></a></nav>
     </div>`;
   document.body.prepend(header);
   if (!document.querySelector("link[rel=icon]")) { const ic = document.createElement("link"); ic.rel = "icon"; ic.href = "assets/midia/logo-pipoca-aliria.webp"; document.head.append(ic); }
-  header.querySelector(".menu-btn").addEventListener("click", (e) => { const n = header.querySelector("nav"); const o = n.classList.toggle("aberto"); e.target.setAttribute("aria-expanded", o); });
+  // 10/12 (Luis, item 1): no celular, o menu vira micro botões flutuantes na parte de baixo da tela (como nos nossos sites)
+  const ICONE = { inicio: "🏠", kits: "🎁", pedido: "🛒", ifood: "🛵", outras: "💬", perguntas: "❓" };
+  const CURTO = { inicio: "Início", kits: "Kits", pedido: "Pedido", ifood: "iFood", outras: "Vender", perguntas: "Dúvidas" };
+  const baixo = document.createElement("nav");
+  baixo.className = "menu-baixo"; baixo.setAttribute("aria-label", "Menu");
+  baixo.innerHTML = links.map(([h, t, k]) => `<a href="${h}"${k === pagina ? ' aria-current="page"' : ""}><span class="ic" aria-hidden="true">${ICONE[k]}</span>${CURTO[k]}${k === "pedido" ? '<b class="contador">0</b>' : ""}</a>`).join("");
+  document.body.append(baixo);
+  // formas de pagamento (item 6). A CONFIRMAR pelo Luis: "3x a partir de R$ 350" e se o checkout cobra isso.
+  const PAGTO = '<p class="pagamento"><span aria-hidden="true">💳</span> <b>5% de desconto no Pix</b> · cartão em até 3x a partir de R$ 350</p>';
+  document.querySelectorAll("[data-pagamento]").forEach((el) => { el.innerHTML = PAGTO; });
 
   const footer = document.createElement("footer");
   footer.className = "rodape";
@@ -90,7 +98,7 @@
 
   // quadro de marketing lúdico na vaga do 5º kit (item 27d): a grade tem 3 por fileira e 5 kits
   const QUADRO = `<aside class="quadro-mkt">
-      <figure class="vaga" data-arquivo="quadro-marketing.webp" data-alt="Pipoca e Aliria batendo a pata" data-desc="Pipoca e Aliria batendo a pata (logo aprovado)."></figure>
+      <figure class="vaga fundo-cor" data-arquivo="quadro-marketing.webp" data-alt="Pipoca e Aliria batendo a pata" data-desc="Pipoca e Aliria batendo a pata (logo aprovado)."></figure>
       <p class="fala">Psiu! Dica da Pipoca e da Aliria</p>
       <h3>Vitrine bonita vende mais</h3>
       <ul><li>Tire foto do kit arrumadinho e poste no status do WhatsApp.</li><li>Deixe um produto aberto para o cliente sentir o cheiro.</li><li>Conte para cada cliente do banho que agora você vende.</li></ul>
@@ -98,7 +106,10 @@
     </aside>`;
   const comQuadro = (lista) => { const l = lista.slice(); l.splice(4, 0, QUADRO); return l; };
 
-  function atualizarContador() { const el = document.getElementById("contador"); if (el) el.textContent = totais(ler()).itens; }
+  // resumo do que vem no kit, por linha (item 2, Luis 10/12)
+  const nomeLinha = (l) => { const L = (window.LINHAS || []).find((x) => x.linha === l); return (L && L.titulo) || l; };
+  const conteudoKit = (k) => { const g = {}; k.itens.forEach(([id, q]) => { const l = nomeLinha(byId[id].linha); g[l] = (g[l] || 0) + q; }); return Object.entries(g).map(([l, q]) => `${q} ${l}`).join(" · "); };
+  function atualizarContador() { const n = totais(ler()).itens; document.querySelectorAll("#contador, .contador").forEach((el) => { el.textContent = n; }); }
   atualizarContador();
 
   // ---------- kits ----------
@@ -109,11 +120,11 @@
       const grupos = k.itens.map(([id, q]) => `<li><b>${q}×</b> ${byId[id].nome}</li>`).join("");
       return `<article class="kit" id="${k.slug}">
         ${vagaKit(k)}
-        <p class="tag">${k.tag}</p><h2>${k.nome}</h2><p>${k.para}</p>
+        <p class="tag">${k.tag}</p><h2>${k.nome}</h2><p>${k.para}</p><p class="conteudo"><b>Vem no kit:</b> ${conteudoKit(k)}</p>
         <div class="precos"><div><small>Você paga</small><strong>${brl(t.compra)}</strong></div><div><small>Pelo preço sugerido</small><strong>${brl(t.sugerido)}</strong></div><div><small>Itens</small><strong>${t.itens}</strong></div></div>
         ${t.compra >= FRETE_GRATIS ? '<p class="ok">Frete grátis</p>' : t.compra >= MINIMO ? "" : '<p class="alerta">Abaixo do pedido mínimo: complete em Monte seu pedido.</p>'}
         ${k.aviso ? `<p class="alerta">${k.aviso}</p>` : ""}
-        <details><summary>Ver o que vem no kit</summary><ul>${grupos}</ul></details>
+        <details${location.hash === "#" + k.slug ? " open" : ""}><summary>Ver a lista completa do kit</summary><ul>${grupos}</ul></details>
         <button class="btn" data-kit="${k.slug}">Colocar este kit no meu pedido</button>
       </article>`;
     })).join("");
@@ -126,7 +137,7 @@
   }
   const destaqueKits = document.getElementById("destaque-kits");
   if (destaqueKits && window.KITS) {
-    destaqueKits.innerHTML = comQuadro(window.KITS.map((k) => { const t = somaKit(k); return `<a class="card" href="kits.html#${k.slug}">${vagaKit(k)}<p class="tag">${k.tag}</p><h3>${k.nome}</h3><p>${t.itens} itens</p><p class="preco">${brl(t.compra)}</p></a>`; })).join("");
+    destaqueKits.innerHTML = comQuadro(window.KITS.map((k) => { const t = somaKit(k); return `<a class="card" href="kits.html#${k.slug}">${vagaKit(k)}<p class="tag">${k.tag}</p><h3>${k.nome}</h3><p class="conteudo"><b>${t.itens} itens:</b> ${conteudoKit(k)}</p><p class="preco">${brl(t.compra)}</p><span class="ver-kit">Ver o que vem no kit →</span></a>`; })).join("");
   }
 
   // ---------- aprenda sobre a linha (item 27d) ----------
@@ -136,23 +147,24 @@
     const L = window.LINHAS.find((x) => x.slug === slug) || window.LINHAS[0];
     const ps = window.PRODUTOS.filter((p) => p.linha === L.linha);
     const faixa = (k) => { const v = ps.map((p) => p[k]); const a = Math.min(...v), b = Math.max(...v); return a === b ? brl(a) : `${brl(a)} a ${brl(b)}`; };
-    document.title = `Aprenda sobre ${L.linha} · MyPetShop`;
+    document.title = `Aprenda sobre ${L.titulo || L.linha} · MyPetShop`;
     // endereço oficial de cada linha (publicação 09/12): um por linha, igual ao sitemap.xml
     const urlLinha = `https://mypetshop.net.br/linha.html?l=${L.slug}`;
     const meta = (tag, attr, val, prop) => { let el = document.head.querySelector(`${tag}[${attr}="${val}"]`); if (!el) { el = document.createElement(tag); el.setAttribute(attr, val); document.head.appendChild(el); } el.setAttribute(prop, urlLinha); };
     meta("link", "rel", "canonical", "href"); meta("meta", "property", "og:url", "content");
     aprenda.innerHTML = `
       <p class="tag">${L.marca}</p>
-      <h1>Aprenda sobre ${L.linha}</h1>
+      <h1>Aprenda sobre ${L.titulo || L.linha}</h1>${L.titulo ? `<p>Linha ${L.linha.toUpperCase()}</p>` : ""}
       <div class="aprenda-grade">
-        <section><h2>O que é</h2><p>${L.oque}</p></section>
+        ${Array.isArray(L.oque) ? `<section><h2>O que é a terapia floral</h2><p>${L.oque[0]}</p></section><section><h2>O que tem na linha</h2><p>${L.oque[1]}</p></section>` : `<section><h2>O que é</h2><p>${L.oque}</p></section>`}
         <section><h2>Para quem</h2><p>${L.quem}</p></section>
         <section><h2>Como vender</h2><ul>${L.vender.map((v) => `<li>${v}</li>`).join("")}</ul></section>
         <section><h2>Na linha</h2><p><b>${ps.length}</b> ${ps.length === 1 ? "produto" : "produtos"}. Você paga <b>${faixa("compra")}</b>; preço sugerido <b>${faixa("sugerido")}</b>.</p>
           <a class="btn" href="monte-seu-pedido.html#${L.slug}">Ver os produtos e montar o pedido</a></section>
+        <aside class="aprenda-mkt${Array.isArray(L.oque) ? "" : " largo"}"><img src="assets/midia/quadro-marketing.webp" alt="" width="160" height="120"><div><p class="fala">Dica da Pipoca e da Aliria</p><p>Clique em cada produto no pedido para ver a ficha com o modo de uso: é só repetir para o cliente.</p><a class="btn" href="kits.html">Ver os kits prontos</a></div></aside>
       </div>
       <p class="nota">Os produtos são para o cuidado e o bem-estar do dia a dia do pet e não substituem o veterinário.</p>`;
-    document.getElementById("outras-linhas").innerHTML = window.LINHAS.filter((x) => x !== L).map((x) => `<a class="chip" href="linha.html?l=${x.slug}">${x.linha}</a>`).join("");
+    document.getElementById("outras-linhas").innerHTML = window.LINHAS.filter((x) => x !== L).map((x) => `<a class="chip" href="linha.html?l=${x.slug}">${x.titulo || x.linha}</a>`).join("");
   }
 
   // ---------- monte seu pedido ----------
@@ -164,25 +176,72 @@
     const pos = (l) => { const i = ORDEM.indexOf(l.split(" · ")[1]); return i < 0 ? 99 : i; };
     const linhas = [...new Set(window.PRODUTOS.map((p) => p.marca + " · " + p.linha))].sort((a, b) => pos(a) - pos(b));
     const infoLinha = (l) => (window.LINHAS || []).find((x) => x.linha === l.split(" · ")[1]);
-    const desenhar = () => {
-      const c = ler(), m = filtroMarca.value, b = busca.value.trim().toLowerCase();
-      catalogo.innerHTML = linhas.filter((l) => !m || l.startsWith(m)).map((l) => {
-        const ps = window.PRODUTOS.filter((p) => p.marca + " · " + p.linha === l && (!b || p.nome.toLowerCase().includes(b)));
-        if (!ps.length) return "";
-        const inf = infoLinha(l);
-        return `<div class="linha-topo"${inf ? ` id="${inf.slug}"` : ""}><h2 class="linha">${l}</h2>${inf ? `<a class="aprenda-link" href="linha.html?l=${inf.slug}">Aprenda sobre ${inf.linha} →</a>` : ""}</div><div class="grade">${ps.map((p) => `
-          <div class="prod"><img src="${p.img}" alt="${p.nome}" loading="lazy" onerror="this.style.visibility='hidden'">
-            <p class="nome">${p.nome}</p>
+    // 10/12 (Luis, item 20): The Cat & Colty na ordem banho a seco, shampoos, condicionador, perfumes
+    const rankCat = (n) => /banho a seco/i.test(n) ? 0 : /shampoo/i.test(n) ? 1 : /condicionador/i.test(n) ? 2 : 3;
+    // 10/12 (Luis, itens 18 e 19): no computador, o espaço que sobra no fim da linha vira uma propaganda leve (some no celular)
+    const MKT = [
+      ["Kit pronto é mais fácil", "Os kits sugeridos já vêm montados para começar.", "kits.html", "Ver os kits"],
+      ["Clique no produto", "Cada produto tem a sua ficha: o que é e o modo de uso.", "#catalogo", "Ver um produto"],
+      ["Venda no iFood", "Veja o passo a passo para abrir a sua loja.", "vender-pelo-ifood.html", "Como vender"],
+      ["Vitrine bonita vende mais", "Deixe um produto aberto para o cliente sentir o cheiro.", "outras-formas.html", "Mais ideias"],
+    ];
+    let nMkt = 0;
+    const quadroMkt = (n) => {
+      const r = n % 6; if (n <= 2 || !r) return "";
+      const [t, x, h, b] = MKT[nMkt++ % MKT.length], larg = 6 - r;
+      return `<aside class="prod-mkt" style="grid-column:span ${larg}">${larg > 1 ? '<img src="assets/midia/quadro-marketing.webp" alt="" width="120" height="90">' : ""}<div><p class="fala">${t}</p><p>${x}</p><a href="${h}">${b} →</a></div></aside>`;
+    };
+    const cartao = (p, c) => `
+          <div class="prod"><button class="abre-ficha" data-ficha="${p.id}" aria-label="Ver a ficha: ${p.nome}"><img src="${p.img}" alt="${p.nome}" loading="lazy" onerror="this.style.visibility='hidden'">
+            <span class="nome">${p.nome}</span><span class="ver-ficha">Ver ficha e modo de uso</span></button>
             <p class="pc">Você paga <b>${brl(p.compra)}</b></p><p class="ps">Preço sugerido ${brl(p.sugerido)}</p>
             <div class="qtd"><button data-id="${p.id}" data-d="-1" aria-label="Tirar um">−</button><span>${c[p.id] || 0}</span><button data-id="${p.id}" data-d="1" aria-label="Pôr um">+</button></div>
-          </div>`).join("")}</div>`;
-      }).join("");
+          </div>`;
+    const desenhar = () => {
+      const c = ler(), m = filtroMarca.value, b = busca.value.trim().toLowerCase(); nMkt = 0;
+      const blocos = linhas.filter((l) => !m || l.startsWith(m)).map((l) => {
+        let ps = window.PRODUTOS.filter((p) => p.marca + " · " + p.linha === l && (!b || p.nome.toLowerCase().includes(b)));
+        if (!ps.length) return null;
+        if (/The Cat/.test(l)) ps = ps.slice().sort((x, y) => rankCat(x.nome) - rankCat(y.nome));
+        const inf = infoLinha(l), titulo = inf && inf.titulo ? l.split(" · ")[0] + " · " + inf.titulo : l;
+        return { n: ps.length, html: `<div class="linha-topo"${inf ? ` id="${inf.slug}"` : ""}><h2 class="linha">${titulo}</h2>${inf ? `<a class="aprenda-link" href="linha.html?l=${inf.slug}">Aprenda sobre ${inf.titulo || inf.linha} →</a>` : ""}</div><div class="grade">${ps.map((p) => cartao(p, c)).join("")}${quadroMkt(ps.length)}</div>` };
+      }).filter(Boolean);
+      // 10/12 (Luis, item 17): linhas de 1 ou 2 produtos (Mágico e Disfarça Francês) ficam lado a lado
+      let html = "";
+      for (let i = 0; i < blocos.length; i++) {
+        const a = blocos[i], z = blocos[i + 1];
+        if (a.n <= 2 && z && z.n <= 2) { html += `<div class="linhas-par"><section>${a.html}</section><section>${z.html}</section></div>`; i++; }
+        else html += a.html;
+      }
+      catalogo.innerHTML = html;
     };
-    catalogo.addEventListener("click", (e) => {
+    // ficha do produto (item 15): o que é, a linha e o modo de uso (só o dos sites oficiais; sem ele, "veja no rótulo")
+    const dlg = document.createElement("dialog");
+    dlg.className = "ficha"; document.body.append(dlg);
+    const abrirFicha = (id) => {
+      const p = byId[id]; if (!p) return;
+      const F = (window.FICHAS || {})[id] || {}, L = (window.LINHAS || []).find((x) => x.linha === p.linha);
+      const sobreLinha = L ? (Array.isArray(L.oque) ? L.oque.join(" ") : L.oque) : "";
+      const q = ler()[id] || 0;
+      dlg.innerHTML = `<button class="fechar" aria-label="Fechar">×</button>
+        <div class="ficha-grade"><img src="${p.img}" alt="${p.nome}"><div>
+        <p class="tag">${p.marca}</p><h2>${p.nome}</h2>
+        <p class="pc">Você paga <b>${brl(p.compra)}</b> · preço sugerido ${brl(p.sugerido)}</p>
+        <div class="qtd"><button data-id="${p.id}" data-d="-1" aria-label="Tirar um">−</button><span>${q}</span><button data-id="${p.id}" data-d="1" aria-label="Pôr um">+</button></div></div></div>
+        ${F.o ? `<h3>O que é</h3><p>${F.o}</p>` : ""}
+        <h3>Modo de uso</h3><p>${F.u || "Veja o modo de uso no rótulo do produto."}</p>
+        ${sobreLinha ? `<h3>Sobre a linha ${L.titulo || L.linha}</h3><p>${sobreLinha}</p><p><a href="linha.html?l=${L.slug}">Aprenda sobre a linha →</a></p>` : ""}
+        <p class="nota">Os produtos são para o cuidado e o bem-estar do dia a dia do pet e não substituem o veterinário.</p>`;
+      if (!dlg.open) dlg.showModal();
+    };
+    dlg.addEventListener("click", (e) => {
+      if (e.target === dlg || e.target.classList.contains("fechar")) return dlg.close();
       const id = e.target.dataset.id; if (!id) return;
       const c = ler(); c[id] = Math.max(0, (c[id] || 0) + Number(e.target.dataset.d)); if (!c[id]) delete c[id];
-      salvar(c); desenhar(); resumo();
+      salvar(c); desenhar(); resumo(); abrirFicha(id);
     });
+    catalogo.addEventListener("click", (e) => { const f = e.target.closest(".abre-ficha"); if (f) abrirFicha(f.dataset.ficha); });
+    if (location.search.includes("ficha=")) setTimeout(() => abrirFicha(new URLSearchParams(location.search).get("ficha")), 50);
     filtroMarca.addEventListener("change", desenhar); busca.addEventListener("input", desenhar);
 
     const res = document.getElementById("resumo");
@@ -197,15 +256,24 @@
         <div class="precos"><div><small>Você paga</small><strong>${brl(t.compra)}</strong></div><div><small>Pelo preço sugerido</small><strong>${brl(t.sugerido)}</strong></div><div><small>Itens</small><strong>${t.itens}</strong></div></div>
         <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="${FRETE_GRATIS}" aria-valuenow="${t.compra.toFixed(2)}"><span style="width:${pct}%"></span></div>
         <p>${falta > 0 ? `Faltam <b>${brl(falta)}</b> para o pedido mínimo.` : faltaFrete > 0 ? `Pedido mínimo atingido. Faltam <b>${brl(faltaFrete)}</b> para o frete grátis.` : "<b>Frete grátis!</b>"}</p>
-        <div class="acoes"><button class="btn" id="enviar" ${falta > 0 ? "disabled" : ""}>Enviar pedido pelo WhatsApp</button>
+        <p class="pagamento"><span aria-hidden="true">💳</span> Pague no Pix e ganhe <b>5% de desconto</b>. No cartão, parcele em até 3x a partir de R$ 350.</p>
+        <div class="acoes"><button class="btn" id="enviar" ${falta > 0 ? "disabled" : ""}>Finalizar compra</button>
         ${lista ? '<button class="btn sec" id="limpar">Limpar pedido</button>' : ""}</div>
-        <p class="nota">O pedido vai pelo WhatsApp de atendimento: a equipe confirma os produtos, o frete e a forma de pagamento.</p>`;
+        <div id="checkout-aviso" class="aviso-caixa" hidden></div>`;
       const env = document.getElementById("enviar");
+      // 10/12 (Luis, item 10): o botão é "Finalizar compra". O pagamento online (checkout) AINDA NÃO EXISTE:
+      // até existir, o botão explica e oferece concluir com a equipe (a mesma mensagem de antes, já com os itens).
       env && env.addEventListener("click", () => {
+        const av = document.getElementById("checkout-aviso");
+        av.hidden = false;
+        av.innerHTML = `<p><b>Falta pouco!</b> O pagamento online pelo site está em preparação. Enquanto isso, a nossa equipe conclui a sua compra: confirma o frete e envia o Pix (com 5% de desconto) ou o link do cartão.</p><button class="btn" id="concluir">Concluir a compra com a equipe</button>`;
+        document.getElementById("concluir").addEventListener("click", concluir);
+      });
+      function concluir() {
         const linhasTxt = Object.entries(c).filter(([id]) => byId[id]).map(([id, q]) => `${q}x ${byId[id].nome}`).join("\n");
         const txt = `Olá! Quero fazer este pedido MyPetShop:\n${linhasTxt}\nTotal: ${brl(t.compra)}`;
         window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(txt)}`, "_blank", "noopener");
-      });
+      }
       const lim = document.getElementById("limpar");
       lim && lim.addEventListener("click", () => { salvar({}); desenhar(); resumo(); });
     }
