@@ -25,7 +25,7 @@ Nada de foto provisória (Luis, 09/12 noite): espaço sem arquivo fica escondido
 | kit-nuvem.webp | Início e Kits | Os dois sentados numa nuvem | No ar |
 | kit-brisa.webp | Início e Kits | Os dois com as orelhas ao vento | No ar |
 | publico-banhista.webp | Início, Para quem é | Banhista dando banho de espuma no Pipoca; Aliria nas toalhas | No ar |
-| publico-tosador.webp | Início, Para quem é | Tosador com poodle de topete engraçado + Pipoca e Aliria | **FALTA**: vai ser refeito no Kling; até lá o cartão "Tosadores" aparece só com o texto |
+| publico-tosador.webp | Início, Para quem é | Tosador com poodle de topete engraçado + Pipoca e Aliria | OK (refeita no Kling em 10/12 noite, rosto humano; 85 KB) |
 | publico-em-casa.webp | Início, Para quem é | Moça vendendo pelo celular com os dois no sofá | No ar |
 | pagina-ifood.webp | Vender pelo iFood | Pipoca pilotando a moto de entrega, Aliria na garupa (feita de `pagina-ifood-retocada.jpg`, sem emblema) | No ar |
 | pagina-outras-formas.webp | Outras formas de vender | Os dois com celulares e balões de conversa | No ar |
