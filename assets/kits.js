@@ -53,7 +53,7 @@
     { slug: "stellina", nome: "Kit Stellina", tag: "Para começar", para: "Para quem quer começar com pouco: banhista ou tosador que quer oferecer algo aos clientes, quem vende pelo WhatsApp ou ainda está abrindo o MEI.", itens: stellina },
     { slug: "luna", nome: "Kit Luna", tag: "Vitrine média", para: "Para quem já tem MEI e vai abrir a loja no iFood com todas as linhas da My Pet e o principal da Bio.", itens: luna },
     { slug: "aurora", nome: "Kit Aurora", tag: "Pet shop completo", para: "Para quem quer vitrine cheia, com reposição das mais pedidas: espaços de banho e tosa com balcão e pontos de coleta.", itens: aurora },
-    { slug: "nuvem", nome: "Kit Nuvem", tag: "Gatos", para: "Para quem atende muitos tutores de gatos.", itens: nuvem, aviso: "A conferir: se os produtos The Cat & Colty são indicados para gatos." },
+    { slug: "nuvem", nome: "Kit Nuvem", tag: "Gatos", para: "Para quem atende muitos tutores de gatos.", itens: nuvem }, // 10/12 noite (Luis): The Cat & Colty é para gatos; aviso tirado
     { slug: "brisa", nome: "Kit Brisa", tag: "Banho e tosa", para: "Para quem dá banho: produtos para vender na saída do banho.", itens: brisa, aviso: "Os galões de 5 L da Bio para usar no serviço entram em breve." }
   ];
 })();
