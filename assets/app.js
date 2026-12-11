@@ -242,7 +242,13 @@
       const c = ler(); c[id] = Math.max(0, (c[id] || 0) + Number(e.target.dataset.d)); if (!c[id]) delete c[id];
       salvar(c); desenhar(); resumo(); abrirFicha(id);
     });
-    catalogo.addEventListener("click", (e) => { const f = e.target.closest(".abre-ficha"); if (f) abrirFicha(f.dataset.ficha); });
+    // 11/12: o +/− do cartão voltou a pôr o item na sacola (o 1f63ab0 tinha deixado só o abrir ficha neste clique)
+    catalogo.addEventListener("click", (e) => {
+      const f = e.target.closest(".abre-ficha"); if (f) return abrirFicha(f.dataset.ficha);
+      const b = e.target.closest("button[data-id]"); if (!b) return;
+      const id = b.dataset.id, c = ler(); c[id] = Math.max(0, (c[id] || 0) + Number(b.dataset.d)); if (!c[id]) delete c[id];
+      salvar(c); desenhar(); resumo();
+    });
     if (location.search.includes("ficha=")) setTimeout(() => abrirFicha(new URLSearchParams(location.search).get("ficha")), 50);
     filtroMarca.addEventListener("change", desenhar); busca.addEventListener("input", desenhar);
 
