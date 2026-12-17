@@ -59,6 +59,7 @@
     <p>Produtos My Pet &amp; Me e Bio Florais para revenda. <a href="banco.html">Imagens e postagens prontas</a></p>
     <p>Atendimento pelo WhatsApp: <a href="https://wa.me/${WHATS}" target="_blank" rel="noopener">(21) 3955-3713</a></p>
     <p class="aviso">As condições do iFood e de outras plataformas são definidas por elas, podem variar por região e mudar sem aviso. Confira sempre direto com a plataforma antes de começar. Não garantimos vendas nem ganhos. Os produtos são para o cuidado e o bem-estar do dia a dia do pet e não substituem o veterinário.</p>
+    <p class="aviso"><a href="privacidade.html">Política de privacidade</a> · <a href="#" data-cookies-abrir>Escolher cookies</a></p>
     <p class="aviso">Pharma e Natural · CNPJ 27.707.550/0001-00</p>`;
   document.body.append(footer);
 
