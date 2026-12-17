@@ -285,7 +285,10 @@
         const itens = Object.entries(c).filter(([id, q]) => byId[id] && q > 0).map(([id, q]) => `${id}:${q}`).join(",");
         if (!itens) return;
         const ok = document.getElementById("contato");
-        location.href = `${FINALIZAR}?c=${encodeURIComponent(itens)}${ok && ok.checked ? "&contato=1" : ""}`;
+        const destino = `${FINALIZAR}?c=${encodeURIComponent(itens)}${ok && ok.checked ? "&contato=1" : ""}`;
+        // 17/12: evento "iniciar pedido" para o Google e a Meta (só se houver ID em rastreio-ids.js); espera 300 ms para o aviso sair antes de trocar de página.
+        const enviou = window.mypetshopEvento && window.mypetshopEvento("pedido", { valor: t.compra, itens: t.itens });
+        if (enviou) setTimeout(() => { location.href = destino; }, 300); else location.href = destino;
       });
       // 17/12 (LGPD): a caixa vem DESMARCADA; só fica marcada se a pessoa marcar. Não impede a compra.
       const cx = document.getElementById("contato");
