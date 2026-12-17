@@ -90,7 +90,7 @@ window.PRODUTOS = [
   "nome": "Perfume Redutor de Oleosidade · The Cat & Colty · 120 ml",
   "compra": 16.9,
   "sugerido": 29.9,
-  "img": "https://www.mypeteme.com.br/products/the-cat-colty-perfume-redutor-de-oleosidade/perfume%20redutor%201%2C5.webp"
+  "img": "https://www.mypeteme.com.br/products/the-cat-colty-perfume-redutor-de-oleosidade/01.webp"
  },
  {
   "id": "mp-the-cat-colty-condicionador-reparador-premium",
