@@ -230,3 +230,11 @@ dialog.ficha::backdrop{background:rgba(43,24,54,.55)}
 .banco-fotos img{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
 .banco-fotos figcaption{font-size:.9rem;flex:1}
 .banco-fotos .btn{font-size:.9rem;padding:8px 10px}
+
+/* 17/12: 1º Pedido Sem Medo + brinde + caixa de permissão de contato */
+.sem-medo{background:#fff;border:2px dashed var(--caramelo);border-radius:18px;padding:14px 18px;margin:16px 0}
+.sem-medo .sem-medo{border:0;padding:0;margin:0}
+.sem-medo h3{margin:6px 0 4px;font-size:1.05rem}
+.sem-medo p{margin:0 0 8px}
+.permissao{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;margin:10px 0;cursor:pointer}
+.permissao input{width:20px;height:20px;flex:0 0 auto;margin-top:2px}

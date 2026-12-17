@@ -5,6 +5,7 @@
   const FINALIZAR = "https://www.mypeteme.com.br/mypetshop/finalizar";
   const MINIMO = 250, FRETE_GRATIS = 450;
   const KEY = "mypetshop_pedido";
+  const KEY_CONTATO = "mypetshop_aceita_contato";
   const brl = (n) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   const byId = Object.fromEntries((window.PRODUTOS || []).map((p) => [p.id, p]));
 
@@ -42,6 +43,14 @@
   // formas de pagamento (item 6): o pagamento no site da My Pet cobra exatamente isto (Pix 5% nos produtos; cartão 3x só a partir de R$ 350).
   const PAGTO = '<p class="pagamento"><span aria-hidden="true">💳</span> <b>5% de desconto no Pix</b> · cartão em até 3x a partir de R$ 350</p>';
   document.querySelectorAll("[data-pagamento]").forEach((el) => { el.innerHTML = PAGTO; });
+  // 17/12 (Luis): 1º Pedido Sem Medo (troca em até 90 dias, produto em perfeito estado, sem devolução de dinheiro) + brinde de frascos de demonstração no 1º pedido.
+  const SEM_MEDO = `
+    <h3><span aria-hidden="true">🛡️</span> 1º Pedido Sem Medo</h3>
+    <p>No seu primeiro pedido, se algum produto não sair, você <b>troca por outro do catálogo em até 90 dias</b>. O produto precisa estar em perfeito estado. É troca por produto, sem devolução de dinheiro.</p>
+    <h3><span aria-hidden="true">🎁</span> Brinde no 1º pedido</h3>
+    <p>Junto com a compra, você recebe <b>frascos de demonstração de brinde</b>, para o cliente ver e sentir o cheiro.</p>
+    <p class="nota">Regras completas em <a href="perguntas.html">Perguntas</a>.</p>`;
+  document.querySelectorAll("[data-sem-medo]").forEach((el) => { el.innerHTML = SEM_MEDO; });
 
   const footer = document.createElement("footer");
   footer.className = "rodape";
@@ -265,6 +274,8 @@
         <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="${FRETE_GRATIS}" aria-valuenow="${t.compra.toFixed(2)}"><span style="width:${pct}%"></span></div>
         <p>${falta > 0 ? `Faltam <b>${brl(falta)}</b> para o pedido mínimo.` : faltaFrete > 0 ? `Pedido mínimo atingido. Faltam <b>${brl(faltaFrete)}</b> para o frete grátis. Até lá, <b>50% de desconto no frete econômico</b>.` : "<b>Frete grátis!</b>"}</p>
         <p class="pagamento"><span aria-hidden="true">💳</span> Pague no Pix e ganhe <b>5% de desconto</b>. No cartão, parcele em até 3x a partir de R$ 350.</p>
+        <div class="sem-medo">${SEM_MEDO}</div>
+        <label class="permissao"><input type="checkbox" id="contato" ${localStorage.getItem(KEY_CONTATO) === "1" ? "checked" : ""}> Aceito receber novidades e ofertas da MyPetShop pelo WhatsApp e por e-mail. Posso pedir para parar quando quiser.</label>
         <div class="acoes"><button class="btn" id="enviar" ${falta > 0 ? "disabled" : ""}>Finalizar compra</button>
         ${lista ? '<button class="btn sec" id="limpar">Limpar pedido</button>' : ""}</div>
         <p class="nota">Você paga no site da My Pet &amp; Me (Mercado Pago), com cadastro e frete pelo CEP. Dúvidas: <a href="https://wa.me/${WHATS}" target="_blank" rel="noopener">WhatsApp (21) 3955-3713</a>.</p>`;
@@ -273,8 +284,12 @@
       env && env.addEventListener("click", () => {
         const itens = Object.entries(c).filter(([id, q]) => byId[id] && q > 0).map(([id, q]) => `${id}:${q}`).join(",");
         if (!itens) return;
-        location.href = `${FINALIZAR}?c=${encodeURIComponent(itens)}`;
+        const ok = document.getElementById("contato");
+        location.href = `${FINALIZAR}?c=${encodeURIComponent(itens)}${ok && ok.checked ? "&contato=1" : ""}`;
       });
+      // 17/12 (LGPD): a caixa vem DESMARCADA; só fica marcada se a pessoa marcar. Não impede a compra.
+      const cx = document.getElementById("contato");
+      cx && cx.addEventListener("change", () => { cx.checked ? localStorage.setItem(KEY_CONTATO, "1") : localStorage.removeItem(KEY_CONTATO); });
       const lim = document.getElementById("limpar");
       lim && lim.addEventListener("click", () => { salvar({}); desenhar(); resumo(); });
     }
