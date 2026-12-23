@@ -9,5 +9,5 @@ window.MYPETSHOP_IDS = {
   ADS_ROTULO_WHATSAPP: "",
   ADS_ROTULO_PEDIDO: "",
   // Meta (Facebook/Instagram): número do pixel (só números), ex.: "1234567890123456"
-  META_PIXEL: ""
+  META_PIXEL: "1144516135089960"
 };
